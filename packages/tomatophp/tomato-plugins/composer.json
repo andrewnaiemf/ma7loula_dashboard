@@ -1,0 +1,43 @@
+{
+    "version": "dev-main",
+    "name": "tomatophp/tomato-plugins",
+    "type": "library",
+    "description": "Plugins installer for Tomato PHP framework",
+    "keywords": [
+        "php",
+        "laravel",
+        "plugins",
+        "tomatophp",
+        "splade"
+    ],
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "TomatoPHP\\TomatoPlugins\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "TomatoPHP\\TomatoPlugins\\TomatoPluginsServiceProvider"
+            ]
+        }
+    },
+    "authors": [
+        {
+            "name": "Fady Mondy",
+            "email": "info@3x1.io"
+        }
+    ],
+    "require": {
+        "php": "^8.1|^8.2",
+        "tomatophp/console-helpers": "@dev",
+        "calebporzio/sushi": "^2.4",
+        "nwidart/laravel-modules": "^10.0"
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "version": "dev-main",
+    "name": "tomatophp/tomato-admin",
+    "type": "library",
+    "description": "Tomato Admin Dashboard Build With FilamentPHP Theme for Laravel Splade",
+    "keywords": [
+        "Splade",
+        "Breeze",
+        "inertiajs",
+        "vuejs",
+        "blade",
+        "php8",
+        "laravel",
+        "filamentphp",
+        "plugin",
+        "tomatophp",
+        "generator"
+    ],
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "TomatoPHP\\TomatoAdmin\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "TomatoPHP\\TomatoAdmin\\TomatoAdminServiceProvider"
+            ],
+            "aliases": {
+                "Tomato": "TomatoPHP\\TomatoAdmin\\Facades\\Tomato",
+                "TomatoMenu": "TomatoPHP\\TomatoAdmin\\Facades\\TomatoMenu",
+                "TomatoWidget": "TomatoPHP\\TomatoAdmin\\Facades\\TomatoWidget",
+                "TomatoSlot": "TomatoPHP\\TomatoAdmin\\Facades\\TomatoSlot"
+            }
+        }
+    },
+    "authors": [
+        {
+            "name": "Fady Mondy",
+            "email": "EngFadyMondy@gmail.com"
+        }
+    ],
+    "require": {
+        "tomatophp/console-helpers": "*@dev",
+        "tomatophp/tomato-splade": "*@dev",
+        "tomatophp/tomato-plugins": "*@dev",
+        "blade-ui-kit/blade-heroicons": "^2.3",
+        "spatie/laravel-medialibrary": "^11.4",
+        "maatwebsite/excel": "^3.1",
+        "kirschbaum-development/eloquent-power-joins": "^3.5",
+        "laravel/fortify": "^1.21",
+        "laravel/jetstream": "^5.0",
+        "laravel/sanctum": "^4.0",
+        "laravel/framework": "^11.0"
+    },
+    "scripts": {
+        "post-update-cmd": [
+            "php artisan tomato-admin:upgrade"
+        ]
+    }
+}
