@@ -28,3 +28,25 @@ Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(functio
     Route::post('admin/product-categories/{model}', [\Modules\Products\App\Http\Controllers\ProductCategoryController::class, 'update'])->name('product-categories.update');
     Route::delete('admin/product-categories/{model}', [\Modules\Products\App\Http\Controllers\ProductCategoryController::class, 'destroy'])->name('product-categories.destroy');
 });
+
+Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
+    Route::get('admin/product-brands', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'index'])->name('product-brands.index');
+    Route::get('admin/product-brands/api', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'api'])->name('product-brands.api');
+    Route::get('admin/product-brands/create', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'create'])->name('product-brands.create');
+    Route::post('admin/product-brands', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'store'])->name('product-brands.store');
+    Route::get('admin/product-brands/{model}', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'show'])->name('product-brands.show');
+    Route::get('admin/product-brands/{model}/edit', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'edit'])->name('product-brands.edit');
+    Route::post('admin/product-brands/{model}', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'update'])->name('product-brands.update');
+    Route::delete('admin/product-brands/{model}', [\Modules\Products\App\Http\Controllers\ProductBrandController::class, 'destroy'])->name('product-brands.destroy');
+});
+
+Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
+    Route::get('admin/products', [\Modules\Products\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
+    Route::get('admin/products/api', [\Modules\Products\App\Http\Controllers\ProductController::class, 'api'])->name('products.api');
+    Route::get('admin/products/create', [\Modules\Products\App\Http\Controllers\ProductController::class, 'create'])->name('products.create');
+    Route::post('admin/products', [\Modules\Products\App\Http\Controllers\ProductController::class, 'store'])->name('products.store');
+    Route::get('admin/products/{model}', [\Modules\Products\App\Http\Controllers\ProductController::class, 'show'])->name('products.show');
+    Route::get('admin/products/{model}/edit', [\Modules\Products\App\Http\Controllers\ProductController::class, 'edit'])->name('products.edit');
+    Route::post('admin/products/{model}', [\Modules\Products\App\Http\Controllers\ProductController::class, 'update'])->name('products.update');
+    Route::delete('admin/products/{model}', [\Modules\Products\App\Http\Controllers\ProductController::class, 'destroy'])->name('products.destroy');
+});

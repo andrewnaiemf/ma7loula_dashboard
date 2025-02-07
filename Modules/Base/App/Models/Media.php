@@ -19,15 +19,17 @@ class Media extends Model
         'model_id',
         'path',
         'filename',
+        'platform',
     ];
 
-    public function create($record, $path, $model)
+    public static function createItem($record, $path, $model)
     {
         return static::create([
-            'model_type' => ProductCategory::class,
+            'model_type' => $model,
             'model_id' => $record->id,
             'path' => $path,
             'filename' => basename($path),
+            'platform' => 'dashboard',
         ]);
     }
 }

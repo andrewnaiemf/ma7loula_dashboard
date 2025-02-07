@@ -15,9 +15,9 @@ class ProductCategoryTable extends AbstractTable
      *
      * @return void
      */
-    public function __construct(public $query=null)
+    public function __construct(public $query = null)
     {
-        if(!$query){
+        if (!$query) {
             $this->query = \Modules\Products\App\Models\ProductCategory::query();
         }
     }
@@ -53,12 +53,12 @@ class ProductCategoryTable extends AbstractTable
         $table
             ->withGlobalSearch(
                 label: trans('tomato-admin::global.search'),
-                columns: ['id','name',]
+                columns: ['id', 'name',]
             )
             ->bulkAction(
                 label: trans('tomato-admin::global.crud.delete'),
-                each: fn (\Modules\Products\App\Models\ProductCategory $model) => $model->delete(),
-                after: fn () => Toast::danger(__('ProductCategory Has Been Deleted'))->autoDismiss(2),
+                each: fn(\Modules\Products\App\Models\ProductCategory $model) => $model->delete(),
+                after: fn() => Toast::danger(__('ProductCategory Has Been Deleted'))->autoDismiss(2),
                 confirm: true
             )
             ->defaultSort('id', 'desc')
@@ -73,8 +73,8 @@ class ProductCategoryTable extends AbstractTable
                 sortable: true
             )
             ->column(
-                key: 'media_id',
-                label: __('Media id'),
+                key: 'media',
+                label: __('Image'),
                 sortable: true
             )
             ->column(
@@ -82,7 +82,7 @@ class ProductCategoryTable extends AbstractTable
                 label: __('Parent Category'),
                 sortable: true
             )
-            ->column(key: 'actions',label: trans('tomato-admin::global.crud.actions'))
+            ->column(key: 'actions', label: trans('tomato-admin::global.crud.actions'))
             ->export()
             ->paginate(10);
     }

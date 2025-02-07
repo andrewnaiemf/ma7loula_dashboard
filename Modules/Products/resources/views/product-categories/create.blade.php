@@ -6,7 +6,7 @@
         <x-splade-select :label="__('Parent id')" :placeholder="__('Parent id')" name="parent_id"
                          :remote-url="route('admin.product-categories.api')" remote-root="data" option-label="name"
                          option-value="id" choices/>
-        <x-splade-file name="media" filepond preview/>
+        <x-splade-file :label="__('Image')" name="media" filepond preview/>
         <div class="flex justify-start gap-2 pt-3">
             <x-tomato-admin-submit label="{{__('Save')}}" :spinner="true"/>
             <x-tomato-admin-button secondary :href="route('admin.product-categories.index')" label="{{__('Cancel')}}"/>

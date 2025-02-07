@@ -29,6 +29,8 @@ class BaseServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        require_once __DIR__ . '/../Helpers/general.php';
+        
         $this->app->register(RouteServiceProvider::class);
     }
 

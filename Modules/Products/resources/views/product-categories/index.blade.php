@@ -11,7 +11,14 @@
     <div class="pb-12">
         <div class="mx-auto">
             <x-splade-table :for="$table" striped>
-                
+
+                <x-splade-cell media>
+                    <ImageLightBox
+                        imagePath="{{display_image($item->media)}}"
+                        width="40px"
+                    />
+                </x-splade-cell>
+
                 <x-splade-cell actions>
                     <div class="flex justify-start">
                         <x-tomato-admin-button success type="icon" title="{{trans('tomato-admin::global.crud.view')}}" modal :href="route('admin.product-categories.show', $item->id)">

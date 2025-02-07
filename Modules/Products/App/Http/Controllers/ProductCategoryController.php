@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Modules\Base\App\Models\Media;
 use Modules\Products\App\Models\ProductCategory;
+use ProtoneMedia\Splade\Facades\Toast;
+use ProtoneMedia\Splade\FileUploads\SpladeFile;
 use TomatoPHP\TomatoAdmin\Facade\Tomato;
 
 class ProductCategoryController extends Controller
@@ -73,19 +75,9 @@ class ProductCategoryController extends Controller
             return $response;
         }
 
-        $record = $response->record;
 
-        $path = $request->file('media')->store('assets/images', 'public');
+        $this->handleUploadedFile($request, $response->record);
 
-        $media = Media::create([
-            'model_type' => ProductCategory::class,
-            'model_id' => $record->id,
-            'path' => $path,
-            'filename' => basename($path),
-        ]);
-        $record->media_id = $media->id;
-        $record->save();
-        dd($media);
         return $response->redirect;
     }
 
@@ -107,6 +99,10 @@ class ProductCategoryController extends Controller
      */
     public function edit(\Modules\Products\App\Models\ProductCategory $model): View
     {
+        if ($model->media && $model->media->path) {
+            $model->media = display_image($model->media);
+        }
+
         return Tomato::get(
             model: $model,
             view: 'products::product-categories.edit',
@@ -131,6 +127,14 @@ class ProductCategoryController extends Controller
             return $response;
         }
 
+        $record = $response->record;
+        if (!$request->media) {
+            $record->media_id = null;
+            $record->save();
+        }
+
+        $this->handleUploadedFile($request, $response->record);
+
         return $response->redirect;
     }
 
@@ -151,5 +155,26 @@ class ProductCategoryController extends Controller
         }
 
         return $response->redirect;
+    }
+
+    private function handleUploadedFile($request, $record) 
+    {
+        $request->orderedSpladeFileUploads('media')->each(function (SpladeFile $file) {
+            dd($file->exists());
+            if ($file->exists()) {
+                dd($file->existing);
+            }
+        });
+
+        if ($request->file('media')) {
+            dd($request->file('media'));
+            $path = $request->file('media')->store('assets/images', 'public');
+
+            $media = Media::createItem($record, $path, ProductCategory::class);
+    
+            $record->media_id = $media->id;
+            $record->save();
+        }
+        return true;
     }
 }

@@ -26,7 +26,7 @@ class ProductCategoryUpdateRequest extends FormRequest
         return [
             'name' => 'sometimes|max:255|string',
             'media_id' => 'sometimes|exists:media,id',
-            'parent_id' => 'sometimes|exists:product_categories,id'
+            'parent_id' => 'nullable|exists:product_categories,id'
         ];
     }
 }

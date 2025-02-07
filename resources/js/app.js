@@ -30,6 +30,7 @@ import { Swiper, SwiperSlide } from 'swiper/vue';
 
 import { MdEditor, MdPreview } from 'md-editor-v3';
 import 'md-editor-v3/lib/style.css';
+import ImageLightBox from "./components/ImageLightBox.vue";
 
 
 createApp({
@@ -59,4 +60,5 @@ createApp({
     .component("TomatoItems", TomatoItems)
     .component("MdEditor", MdEditor)
     .component("MdPreview", MdPreview)
+    .component('ImageLightBox', ImageLightBox)
     .mount(el);

@@ -26,7 +26,7 @@ class ProductCategoryStoreRequest extends FormRequest
         return [
             'name' => 'required|max:255|string',
             'media' => 'nullable|file|image',
-            'parent_id' => 'required|exists:product_categories,id'
+            'parent_id' => 'nullable|exists:product_categories,id'
         ];
     }
 }

@@ -1,5 +1,6 @@
 {
     "Locations": true,
     "Products": true,
-    "Base": true
+    "Base": true,
+    "Accounts": true
 }

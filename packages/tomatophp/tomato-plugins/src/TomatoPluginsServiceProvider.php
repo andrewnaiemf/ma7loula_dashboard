@@ -35,13 +35,13 @@ class TomatoPluginsServiceProvider extends ServiceProvider
             $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
             $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
 
-            TomatoMenu::register([
-                Menu::make()
-                    ->group(__("Settings"))
-                    ->label(__("Plugins"))
-                    ->icon("bx bxs-plug")
-                    ->route("admin.plugins.index")
-            ]);
+            // TomatoMenu::register([
+            //     Menu::make()
+            //         ->group(__("Settings"))
+            //         ->label(__("Plugins"))
+            //         ->icon("bx bxs-plug")
+            //         ->route("admin.plugins.index")
+            // ]);
         }
     }
 }

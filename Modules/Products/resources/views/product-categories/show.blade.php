@@ -1,9 +1,9 @@
 <x-tomato-admin-container label="{{trans('tomato-admin::global.crud.view')}} {{__('ProductCategory')}} #{{$model->id}}">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        
+
           <x-tomato-admin-row :label="__('Name')" :value="$model->name" type="string" />
 
-          <x-tomato-admin-row :label="__('Media')" :value="$model->Media->id" type="text" />
+          <x-tomato-admin-row :label="__('Media')" :value="display_image($model->media)" type="image" />
 
           <x-tomato-admin-row :label="__('Parent')" :value="$model->Parent->id" type="text" />
 
