@@ -50,3 +50,14 @@ Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(functio
     Route::post('admin/products/{model}', [\Modules\Products\App\Http\Controllers\ProductController::class, 'update'])->name('products.update');
     Route::delete('admin/products/{model}', [\Modules\Products\App\Http\Controllers\ProductController::class, 'destroy'])->name('products.destroy');
 });
+
+Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
+    Route::get('admin/services', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'index'])->name('services.index');
+    Route::get('admin/services/api', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'api'])->name('services.api');
+    Route::get('admin/services/create', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'create'])->name('services.create');
+    Route::post('admin/services', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'store'])->name('services.store');
+    Route::get('admin/services/{model}', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'show'])->name('services.show');
+    Route::get('admin/services/{model}/edit', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'edit'])->name('services.edit');
+    Route::post('admin/services/{model}', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'update'])->name('services.update');
+    Route::delete('admin/services/{model}', [\Modules\Products\App\Http\Controllers\ServiceController::class, 'destroy'])->name('services.destroy');
+});

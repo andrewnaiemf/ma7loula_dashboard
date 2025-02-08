@@ -110,8 +110,8 @@ class ProductTable extends AbstractTable
                 sortable: true
             )
             ->column(
-                key: 'default_media_id',
-                label: __('Default media id'),
+                key: 'media',
+                label: __('Default Image'),
                 sortable: true
             )
             ->column(key: 'actions', label: trans('tomato-admin::global.crud.actions'))

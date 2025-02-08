@@ -15,13 +15,14 @@
             <option value="published">{{ __('Published') }}</option>
           </x-splade-select>
 
+         <x-splade-file :label="__('Default Image')" name="media" filepond preview/>
+
           <x-tomato-admin-rich
                 id="description"
                 name="description"
                 label="Description"
                 required
           />
-{{--          <x-splade-select :label="__('Default media id')" :placeholder="__('Default media id')" name="default_media_id" :remote-url="route('admin.media.api')" remote-root="data" option-label="name" option-value="id" choices/>--}}
 
         <div class="flex justify-start gap-2 pt-3">
             <x-tomato-admin-submit  label="{{__('Save')}}" :spinner="true" />

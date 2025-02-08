@@ -39,6 +39,11 @@ class ProductsServiceProvider extends ServiceProvider
                 ->label('Product Brands')
                 ->icon('bx bx-circle')
                 ->route('admin.product-brands.index'),
+            \TomatoPHP\TomatoAdmin\Services\Contracts\Menu::make()
+                ->group('Products')
+                ->label('Services')
+                ->icon('bx bx-circle')
+                ->route('admin.services.index'),
         ]);
 
 

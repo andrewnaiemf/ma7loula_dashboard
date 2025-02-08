@@ -12,24 +12,20 @@ export default ({ mode }) => {
         /*
         Use only if using laravel-valet to manage server
          */
-        let keyPath = resolve(homedir(), `.config/valet/Certificates/${host}.key`);
-        let certificatePath = resolve(homedir(), `.config/valet/Certificates/${host}.crt`);
-
-        if (!fs.existsSync(keyPath)) {
-            return {};
-        }
-
-        if (!fs.existsSync(certificatePath)) {
-            return {};
-        }
+        // let keyPath = resolve(homedir(), `.config/valet/Certificates/${host}.key`);
+        // let certificatePath = resolve(homedir(), `.config/valet/Certificates/${host}.crt`);
+        //
+        // if (!fs.existsSync(keyPath)) {
+        //     return {};
+        // }
+        //
+        // if (!fs.existsSync(certificatePath)) {
+        //     return {};
+        // }
 
         return {
-            hmr: { host },
-            host,
-            https: {
-                key: fs.readFileSync(keyPath),
-                cert: fs.readFileSync(certificatePath),
-            },
+            hmr: { host, protocol: 'ws' },
+            cors: true
         };
     }
 
@@ -64,6 +60,14 @@ export default ({ mode }) => {
                 },
             },
         },
-        server: serverData(process.env.APP_URL.replace('https://',''))
+        server: {
+            host: 'mahloladashboard.test',
+            port: 5173,
+            hmr: {
+                host: 'mahloladashboard.test'
+            },
+            cors: true,
+            strictPort: true,
+        },
     });
 }

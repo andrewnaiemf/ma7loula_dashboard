@@ -7,10 +7,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Modules\Base\App\Traits\MediaTrait;
 use TomatoPHP\TomatoAdmin\Facade\Tomato;
 
 class ProductController extends Controller
 {
+    use MediaTrait;
+
     public string $model;
 
     public function __construct()
@@ -67,9 +70,11 @@ class ProductController extends Controller
             redirect: 'admin.products.index',
         );
 
-        if($response instanceof JsonResponse){
+        if ($response instanceof JsonResponse) {
             return $response;
         }
+
+        $this->handleUploadFile($request, $response->record, 'default_media_id');
 
         return $response->redirect;
     }
@@ -92,6 +97,10 @@ class ProductController extends Controller
      */
     public function edit(\Modules\Products\App\Models\Product $model): View
     {
+        if ($model->media && $model->media->path) {
+            $model->media = display_image($model->media);
+        }
+
         return Tomato::get(
             model: $model,
             view: 'products::products.edit',
@@ -112,11 +121,13 @@ class ProductController extends Controller
             redirect: 'admin.products.index',
         );
 
-         if($response instanceof JsonResponse){
-             return $response;
-         }
+        if ($response instanceof JsonResponse) {
+            return $response;
+        }
 
-         return $response->redirect;
+        $this->handleUploadFile($request, $response->record, 'default_media_id');
+
+        return $response->redirect;
     }
 
     /**
@@ -131,7 +142,7 @@ class ProductController extends Controller
             redirect: 'admin.products.index',
         );
 
-        if($response instanceof JsonResponse){
+        if ($response instanceof JsonResponse) {
             return $response;
         }
 

@@ -2,5 +2,6 @@
     "Locations": true,
     "Products": true,
     "Base": true,
-    "Accounts": true
+    "Accounts": true,
+    "Cars": true
 }

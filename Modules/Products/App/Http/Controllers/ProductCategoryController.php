@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Modules\Base\App\Models\Media;
+use Modules\Base\App\Traits\MediaTrait;
 use Modules\Products\App\Models\ProductCategory;
 use ProtoneMedia\Splade\Facades\Toast;
 use ProtoneMedia\Splade\FileUploads\SpladeFile;
@@ -15,6 +16,8 @@ use TomatoPHP\TomatoAdmin\Facade\Tomato;
 
 class ProductCategoryController extends Controller
 {
+    use MediaTrait;
+
     public string $model;
 
     public function __construct()
@@ -76,7 +79,7 @@ class ProductCategoryController extends Controller
         }
 
 
-        $this->handleUploadedFile($request, $response->record);
+        $this->handleUploadFile($request, $response->record);
 
         return $response->redirect;
     }
@@ -127,13 +130,7 @@ class ProductCategoryController extends Controller
             return $response;
         }
 
-        $record = $response->record;
-        if (!$request->media) {
-            $record->media_id = null;
-            $record->save();
-        }
-
-        $this->handleUploadedFile($request, $response->record);
+        $this->handleUploadFile($request, $response->record);
 
         return $response->redirect;
     }
@@ -155,26 +152,5 @@ class ProductCategoryController extends Controller
         }
 
         return $response->redirect;
-    }
-
-    private function handleUploadedFile($request, $record) 
-    {
-        $request->orderedSpladeFileUploads('media')->each(function (SpladeFile $file) {
-            dd($file->exists());
-            if ($file->exists()) {
-                dd($file->existing);
-            }
-        });
-
-        if ($request->file('media')) {
-            dd($request->file('media'));
-            $path = $request->file('media')->store('assets/images', 'public');
-
-            $media = Media::createItem($record, $path, ProductCategory::class);
-    
-            $record->media_id = $media->id;
-            $record->save();
-        }
-        return true;
     }
 }

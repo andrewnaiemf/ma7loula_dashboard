@@ -3,10 +3,13 @@
 namespace Modules\Accounts\App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Modules\Accounts\App\Models\User;
+use Modules\Accounts\App\Models\Vendor;
 use TomatoPHP\TomatoAdmin\Facade\Tomato;
 
 class VendorController extends Controller
@@ -60,6 +63,13 @@ class VendorController extends Controller
      */
     public function store(\Modules\Accounts\App\Http\Requests\Vendor\VendorStoreRequest $request): RedirectResponse|JsonResponse
     {
+        $userData = $request->all(['name', 'email', 'phone', 'password']);
+        $userData['role_id'] = 4;
+        // Create User
+        $user = User::create($userData);
+        $user->auth_token = $user->createToken('auth', ['*'], Carbon::now()->addDays(120))->plainTextToken;
+
+
         $response = Tomato::store(
             request: $request,
             model: \Modules\Accounts\App\Models\Vendor::class,
@@ -67,7 +77,7 @@ class VendorController extends Controller
             redirect: 'admin.vendors.index',
         );
 
-        if($response instanceof JsonResponse){
+        if ($response instanceof JsonResponse) {
             return $response;
         }
 
@@ -112,11 +122,15 @@ class VendorController extends Controller
             redirect: 'admin.vendors.index',
         );
 
-         if($response instanceof JsonResponse){
-             return $response;
-         }
+        if ($response instanceof JsonResponse) {
+            return $response;
+        }
 
-         return $response->redirect;
+        if ($request->has('user')) {
+            $model->user()->update($request->input('user'));
+        }
+
+        return $response->redirect;
     }
 
     /**
@@ -131,7 +145,7 @@ class VendorController extends Controller
             redirect: 'admin.vendors.index',
         );
 
-        if($response instanceof JsonResponse){
+        if ($response instanceof JsonResponse) {
             return $response;
         }
 

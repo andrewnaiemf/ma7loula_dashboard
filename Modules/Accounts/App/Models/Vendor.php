@@ -2,8 +2,8 @@
 
 namespace Modules\Accounts\App\Models;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property string $id
@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Vendor extends Model
 {
+    use SoftDeletes;
     /**
      * @var array
      */
@@ -38,6 +39,8 @@ class Vendor extends Model
         'id_image',
         'company_licence_image'
     ];
+
+    const BT_VENDOR = 'bt-vendor';
 
 
     public function user()

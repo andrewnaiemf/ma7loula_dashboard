@@ -3,7 +3,8 @@
 use Modules\Base\App\Models\Media;
 
 if (!function_exists('display_image')) {
-    function display_image(Media|null $media) {
+    function display_image(Media|null $media)
+    {
         if (!$media) {
             return '';
         }
@@ -16,5 +17,13 @@ if (!function_exists('display_image')) {
         }
 
         return env('API_URL') . '/' . $media->path;
+    }
+}
+
+
+if (!function_exists('vendor_image')) {
+    function vendor_image($type = 'bt-vendor', $image = '')
+    {
+        return env('API_URL') . '/storage/' . $type . '/' . $image;
     }
 }

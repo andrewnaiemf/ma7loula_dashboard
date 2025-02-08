@@ -57,6 +57,6 @@ class Product extends Model
 
     public function media(): BelongsTo
     {
-        return $this->belongsTo(Media::class);
+        return $this->belongsTo(Media::class, 'default_media_id');
     }
 }

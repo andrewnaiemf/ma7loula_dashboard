@@ -3,7 +3,7 @@
         {{ __('Product') }}
     </x-slot:header>
     <x-slot:buttons>
-        <x-tomato-admin-button :modal="true" :href="route('admin.products.create')" type="link">
+        <x-tomato-admin-button  :href="route('admin.products.create')" type="link">
             {{trans('tomato-admin::global.crud.create-new')}} {{__('Product')}}
         </x-tomato-admin-button>
     </x-slot:buttons>
@@ -22,12 +22,19 @@
                     @endif
                 </x-splade-cell>
 
+                <x-splade-cell media>
+                    <ImageLightBox
+                        imagePath="{{display_image($item->media)}}"
+                        width="40px"
+                    />
+                </x-splade-cell>
+
                 <x-splade-cell actions>
                     <div class="flex justify-start">
                         <x-tomato-admin-button success type="icon" title="{{trans('tomato-admin::global.crud.view')}}" modal :href="route('admin.products.show', $item->id)">
                             <x-heroicon-s-eye class="h-6 w-6"/>
                         </x-tomato-admin-button>
-                        <x-tomato-admin-button warning type="icon" title="{{trans('tomato-admin::global.crud.edit')}}" modal :href="route('admin.products.edit', $item->id)">
+                        <x-tomato-admin-button warning type="icon" title="{{trans('tomato-admin::global.crud.edit')}}" :href="route('admin.products.edit', $item->id)">
                             <x-heroicon-s-pencil class="h-6 w-6"/>
                         </x-tomato-admin-button>
                         <x-tomato-admin-button danger type="icon" title="{{trans('tomato-admin::global.crud.delete')}}" :href="route('admin.products.destroy', $item->id)"

@@ -31,6 +31,7 @@ import { Swiper, SwiperSlide } from 'swiper/vue';
 import { MdEditor, MdPreview } from 'md-editor-v3';
 import 'md-editor-v3/lib/style.css';
 import ImageLightBox from "./components/ImageLightBox.vue";
+import GoogleMapMarker from "./components/GoogleMapMarker.vue";
 
 
 createApp({
@@ -61,4 +62,5 @@ createApp({
     .component("MdEditor", MdEditor)
     .component("MdPreview", MdPreview)
     .component('ImageLightBox', ImageLightBox)
+    .component('GoogleMapMarker', GoogleMapMarker)
     .mount(el);

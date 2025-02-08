@@ -73,8 +73,13 @@ class VendorTable extends AbstractTable
                 sortable: true
             )
             ->column(
-                key: 'user_id',
-                label: __('User id'),
+                key: 'user.phone',
+                label: __('Phone'),
+                sortable: true
+            )
+            ->column(
+                key: 'user.email',
+                label: __('Email'),
                 sortable: true
             )
             ->column(
@@ -82,16 +87,16 @@ class VendorTable extends AbstractTable
                 label: __('Type'),
                 sortable: true
             )
-            ->column(
-                key: 'lat',
-                label: __('Lat'),
-                sortable: true
-            )
-            ->column(
-                key: 'lon',
-                label: __('Lon'),
-                sortable: true
-            )
+//            ->column(
+//                key: 'lat',
+//                label: __('Lat'),
+//                sortable: true
+//            )
+//            ->column(
+//                key: 'lon',
+//                label: __('Lon'),
+//                sortable: true
+//            )
             ->column(
                 key: 'tax_no',
                 label: __('Tax no'),
@@ -107,11 +112,11 @@ class VendorTable extends AbstractTable
                 label: __('Company licence expire date'),
                 sortable: true
             )
-            ->column(
-                key: 'address',
-                label: __('Address'),
-                sortable: true
-            )
+//            ->column(
+//                key: 'address',
+//                label: __('Address'),
+//                sortable: true
+//            )
             ->column(
                 key: 'id_image',
                 label: __('Id image'),

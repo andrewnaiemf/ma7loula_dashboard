@@ -28,3 +28,14 @@ Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(functio
     Route::post('admin/vendors/{model}', [\Modules\Accounts\App\Http\Controllers\VendorController::class, 'update'])->name('vendors.update');
     Route::delete('admin/vendors/{model}', [\Modules\Accounts\App\Http\Controllers\VendorController::class, 'destroy'])->name('vendors.destroy');
 });
+
+Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
+    Route::get('admin/users', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
+    Route::get('admin/users/api', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'api'])->name('users.api');
+    Route::get('admin/users/create', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'create'])->name('users.create');
+    Route::post('admin/users', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'store'])->name('users.store');
+    Route::get('admin/users/{model}', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'show'])->name('users.show');
+    Route::get('admin/users/{model}/edit', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'edit'])->name('users.edit');
+    Route::post('admin/users/{model}', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'update'])->name('users.update');
+    Route::delete('admin/users/{model}', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'destroy'])->name('users.destroy');
+});
