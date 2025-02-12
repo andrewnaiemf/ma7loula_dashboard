@@ -3,5 +3,6 @@
     "Products": true,
     "Base": true,
     "Accounts": true,
-    "Cars": true
+    "Cars": true,
+    "Orders": true
 }

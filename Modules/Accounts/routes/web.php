@@ -39,3 +39,25 @@ Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(functio
     Route::post('admin/users/{model}', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'update'])->name('users.update');
     Route::delete('admin/users/{model}', [\Modules\Accounts\App\Http\Controllers\UserController::class, 'destroy'])->name('users.destroy');
 });
+
+Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
+    Route::get('admin/addresses', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'index'])->name('addresses.index');
+    Route::get('admin/addresses/api', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'api'])->name('addresses.api');
+    Route::get('admin/addresses/create', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'create'])->name('addresses.create');
+    Route::post('admin/addresses', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'store'])->name('addresses.store');
+    Route::get('admin/addresses/{model}', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'show'])->name('addresses.show');
+    Route::get('admin/addresses/{model}/edit', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'edit'])->name('addresses.edit');
+    Route::post('admin/addresses/{model}', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'update'])->name('addresses.update');
+    Route::delete('admin/addresses/{model}', [\Modules\Accounts\App\Http\Controllers\AddressController::class, 'destroy'])->name('addresses.destroy');
+});
+
+Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
+    Route::get('admin/clients', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'index'])->name('clients.index');
+    Route::get('admin/clients/api', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'api'])->name('clients.api');
+    Route::get('admin/clients/create', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'create'])->name('clients.create');
+    Route::post('admin/clients', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'store'])->name('clients.store');
+    Route::get('admin/clients/{model}', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'show'])->name('clients.show');
+    Route::get('admin/clients/{model}/edit', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'edit'])->name('clients.edit');
+    Route::post('admin/clients/{model}', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'update'])->name('clients.update');
+    Route::delete('admin/clients/{model}', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'destroy'])->name('clients.destroy');
+});
