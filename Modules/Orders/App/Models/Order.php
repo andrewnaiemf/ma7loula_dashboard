@@ -2,9 +2,19 @@
 
 namespace Modules\Orders\App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Accounts\App\Models\Address;
 use Modules\Accounts\App\Models\User;
+use Modules\Accounts\App\Models\UserCar;
+use Modules\Accounts\App\Models\Vendor;
+use Modules\Accounts\App\Models\Worker;
 use Modules\Cars\App\Models\Car;
+use Modules\Products\App\Models\Product;
+use Modules\Products\App\Models\Service;
 
 /**
  * @property string $id
@@ -49,7 +59,8 @@ class Order extends Model
     ];
 
     protected $casts = [
-        'has_service' => 'boolean'
+        'has_service' => 'boolean',
+        'delivery_time' => 'datetime',
     ];
 
 
@@ -58,18 +69,66 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function userCar()
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function car()
+    public function car(): BelongsTo
     {
         return $this->belongsTo(Car::class);
     }
 
-//    public function address()
-//    {
-//        return $this->belongsTo(\Modules\Orders\App\Models\Address);
-//    }
+    public function address(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
+    }
+
+
+    public function userCar(): BelongsTo
+    {
+        return $this->belongsTo(UserCar::class, 'user_car_id');
+    }
+
+    public function products()
+    {
+        return $this->belongsToMany(Product::class, 'order_product')
+            ->withTimestamps()
+            ->withPivot(['unit_price', 'qty', 'total']);
+    }
+
+    public function vendors(): BelongsToMany
+    {
+        return $this->belongsToMany(Vendor::class, 'order_vendors')->withPivot(['id', 'status', 'has_service', 'delivery_time', 'products_price', 'services_price', 'tax_price', 'delivery_price', 'total', 'worker_id']);
+    }
+
+    public function getDeliveryTimeAttribute($val)
+    {
+        return $val ? Carbon::createFromFormat('Y-m-d H:i:s', $val) : null;
+    }
+
+    public function rate()
+    {
+        return $this->hasMany(OrderRate::class);
+    }
+
+    public function vendorOrders()
+    {
+        return $this->hasMany(OrderVendor::class);
+    }
+
+    public function winchOrder()
+    {
+        return $this->hasMany(OrderWinch::class);
+    }
+
+    public function emergencyOrder()
+    {
+        return $this->hasMany(OrderEmergency::class);
+    }
+
+    public function workers(): BelongsToMany
+    {
+        return $this->belongsToMany(Worker::class, 'order_vendors')->withTimestamps()->withPivot(['id', 'status', 'has_service', 'delivery_time', 'products_price', 'services_price', 'tax_price', 'delivery_price', 'total', 'worker_id']);
+    }
+
+    public function services(): BelongsToMany
+    {
+        return $this->belongsToMany(Service::class, 'order_service')->withPivot(['price']);
+    }
 }

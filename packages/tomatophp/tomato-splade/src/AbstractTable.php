@@ -13,7 +13,7 @@ abstract class AbstractTable
      *
      * @var \ProtoneMedia\Splade\SpladeTable|null
      */
-    private ?SpladeTable $table = null;
+    protected ?SpladeTable $table = null;
 
     /**
      * Determine if the user is authorized to perform bulk actions and exports.

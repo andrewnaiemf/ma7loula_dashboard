@@ -89,6 +89,6 @@ class CarTable extends AbstractTable
             )
             ->column(key: 'actions', label: trans('tomato-admin::global.crud.actions'))
             ->export()
-            ->paginate(10);
+            ->paginate(20);
     }
 }

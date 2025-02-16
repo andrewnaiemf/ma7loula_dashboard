@@ -78,7 +78,7 @@ class OrderTable extends AbstractTable
 //                sortable: true
 //            )
             ->column(
-                key: 'car.brand.name',
+                key: 'car',
                 label: __('Car'),
                 sortable: true
             )
@@ -94,7 +94,7 @@ class OrderTable extends AbstractTable
             )
             ->column(
                 key: 'has_service',
-                label: __('Has service'),
+                label: __('Is service'),
                 sortable: true
             )
             ->column(
@@ -144,6 +144,6 @@ class OrderTable extends AbstractTable
             )
             ->column(key: 'actions',label: trans('tomato-admin::global.crud.actions'))
             ->export()
-            ->paginate(10);
+            ->paginate(20);
     }
 }

@@ -1,7 +1,7 @@
 <div @if(isset($table)) class="grid grid-cols-1 gap-2" @elseif($inline) class="flex justify-between border-b pb-3 mb-3" @endif>
     @if(!isset($table))
         @if($inline)
-            <div class="flex items-center justify-between gap-x-3">
+            <div class="flex items-center justify-between gap-x-3 bg-gray-200 dark:bg-zinc-700 py-1 px-2 mb-1">
                 <dt class="inline-flex items-center gap-x-3">
                 <span class="text-sm font-medium leading-6 text-zinc-950 dark:text-white">
                     {{$label}}
@@ -9,7 +9,7 @@
                 </dt>
             </div>
         @else
-            <div class="flex items-center justify-between gap-x-3">
+            <div class="flex items-center justify-between gap-x-3 bg-gray-200 py-1 px-2 mb-1 dark:bg-zinc-700">
                 <dt class="inline-flex items-center gap-x-3">
                 <span class="text-sm font-medium leading-6 text-zinc-950 dark:text-white">
                     {{$label}}
@@ -18,20 +18,20 @@
             </div>
         @endif
     @endif
-    <div class="grid gap-y-2">
+    <div class="grid gap-y-2 px-2">
         @if($type ==='bool' || !empty($value))
         @if($type === 'text' || $type === 'string' || $type === 'rich')
         <div class="flex fi-in-text">
             @if($href)
             <a class="min-w-0 flex-1" href="{{$href}}" target="_blank">
-                <div class="inline-flex items-center gap-1.5 text-sm leading-6 text-zinc-950 dark:text-white underline" >
+                <div class="inline-flex items-center gap-1.5 text-sm leading-6 text-zinc-950 dark:text-white underline capitalize" >
                     {!! $value !!}
                 </div>
             </a>
             @else
                 <div class="min-w-0 flex-1">
-                    <div class="inline-flex items-center gap-1.5 text-sm leading-6 text-zinc-950 dark:text-white" >
-                        {!! $value !!}
+                    <div class="inline-flex items-center gap-1.5 text-sm leading-6 text-zinc-950 dark:text-white capitalize" >
+                        {!! $value !!} @if ($format) {{$format}} @endif
                     </div>
                 </div>
             @endif

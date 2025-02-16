@@ -21,7 +21,6 @@ class ProductTable extends AbstractTable
             $this->query = \Modules\Products\App\Models\Product::query();
         }
     }
-
     /**
      * Determine if the user is authorized to perform bulk actions and exports.
      *
@@ -61,7 +60,7 @@ class ProductTable extends AbstractTable
                 after: fn() => Toast::danger(__('Product Has Been Deleted'))->autoDismiss(2),
                 confirm: true
             )
-            ->defaultSort('id', 'desc')
+            ->defaultSort('products.id', 'desc')
             ->column(
                 key: 'id',
                 label: __('Id'),
@@ -116,6 +115,6 @@ class ProductTable extends AbstractTable
             )
             ->column(key: 'actions', label: trans('tomato-admin::global.crud.actions'))
             ->export()
-            ->paginate(10);
+            ->paginate(20);
     }
 }

@@ -10,13 +10,14 @@ class Row extends Component
 
 
     public function __construct(
-        public ?string $label=null,
-        public mixed $value=null,
-        public ?string $type="text",
-        public ?string $href=null,
-        public ?string $icon=null,
-        public ?string $color=null,
-        public bool $inline=false
+        public ?string $label = null,
+        public mixed   $value = null,
+        public ?string $type = "text",
+        public ?string $href = null,
+        public ?string $icon = null,
+        public ?string $color = null,
+        public bool    $inline = false,
+        public ?string $format = null
     )
     {
 

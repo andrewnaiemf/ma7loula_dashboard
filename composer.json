@@ -10,7 +10,8 @@
         "laravel/framework": "^11.31",
         "laravel/tinker": "^2.9",
         "nwidart/laravel-modules": "^10.0",
-        "tomatophp/tomato-admin": "*@dev"
+        "tomatophp/tomato-admin": "*@dev",
+        "tomatophp/tomato-relation-manager": "*@dev"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -92,6 +93,10 @@
         {
             "type": "path",
             "url": "packages/tomatophp/tomato-plugins"
+        },
+        {
+            "type": "path",
+            "url": "packages/tomatophp/tomato-relation-manager"
         }
     ]
 }

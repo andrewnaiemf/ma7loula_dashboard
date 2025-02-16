@@ -1,4 +1,4 @@
-<x-splade-table :for="$query" v-if="data.tab === '{{$name}}'">
+<x-splade-table :for="$query">
     <x-splade-cell actions use="$slot, $show, $edit, $delete, $path">
         <div class="flex justify-start">
             {{  $slot }}

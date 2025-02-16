@@ -24,6 +24,7 @@ use TomatoPHP\TomatoAdmin\Views\ApplicationLogo;
 use TomatoPHP\TomatoAdmin\Views\AuthSessionStatus;
 use TomatoPHP\TomatoAdmin\Views\Icon;
 use TomatoPHP\TomatoAdmin\Views\Items;
+use TomatoPHP\TomatoAdmin\Views\RelationManager;
 use TomatoPHP\TomatoAdmin\Views\Search;
 use TomatoPHP\TomatoAdmin\Views\ActionButtons;
 use TomatoPHP\TomatoAdmin\Views\Container;

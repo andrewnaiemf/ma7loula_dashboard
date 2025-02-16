@@ -4,5 +4,6 @@
     "Base": true,
     "Accounts": true,
     "Cars": true,
-    "Orders": true
+    "Orders": true,
+    "Worker": true
 }
