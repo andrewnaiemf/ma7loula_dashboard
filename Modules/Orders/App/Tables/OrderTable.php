@@ -92,56 +92,56 @@ class OrderTable extends AbstractTable
                 label: __('Status'),
                 sortable: true
             )
-            ->column(
-                key: 'has_service',
-                label: __('Is service'),
-                sortable: true
-            )
-            ->column(
-                key: 'payment_method',
-                label: __('Payment method'),
-                sortable: true
-            )
+//            ->column(
+//                key: 'has_service',
+//                label: __('Is service'),
+//                sortable: true
+//            )
+//            ->column(
+//                key: 'payment_method',
+//                label: __('Payment method'),
+//                sortable: true
+//            )
             ->column(
                 key: 'type',
                 label: __('Type'),
                 sortable: true
             )
-            ->column(
-                key: 'delivery_time',
-                label: __('Delivery time'),
-                sortable: true
-            )
-            ->column(
-                key: 'products_price',
-                label: __('Products price'),
-                sortable: true
-            )
-            ->column(
-                key: 'services_price',
-                label: __('Services price'),
-                sortable: true
-            )
-            ->column(
-                key: 'tax_price',
-                label: __('Tax price'),
-                sortable: true
-            )
-            ->column(
-                key: 'delivery_price',
-                label: __('Delivery price'),
-                sortable: true
-            )
+//            ->column(
+//                key: 'delivery_time',
+//                label: __('Delivery time'),
+//                sortable: true
+//            )
+//            ->column(
+//                key: 'products_price',
+//                label: __('Products price'),
+//                sortable: true
+//            )
+//            ->column(
+//                key: 'services_price',
+//                label: __('Services price'),
+//                sortable: true
+//            )
+//            ->column(
+//                key: 'tax_price',
+//                label: __('Tax price'),
+//                sortable: true
+//            )
+//            ->column(
+//                key: 'delivery_price',
+//                label: __('Delivery price'),
+//                sortable: true
+//            )
             ->column(
                 key: 'total',
                 label: __('Total'),
                 sortable: true
             )
-            ->column(
-                key: 'payment_code',
-                label: __('Payment code'),
-                sortable: true
-            )
+//            ->column(
+//                key: 'payment_code',
+//                label: __('Payment code'),
+//                sortable: true
+//            )
             ->column(key: 'actions',label: trans('tomato-admin::global.crud.actions'))
             ->export()
             ->paginate(20);

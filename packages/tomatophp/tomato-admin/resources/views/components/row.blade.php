@@ -211,16 +211,22 @@
             @endforeach
             </div>
         @elseif($type === 'image')
-            <a href="{{$value}}" class="mt-3" target="_blank">
-                @if(\Illuminate\Support\Str::contains( $value, ['jpeg', 'jpg', 'png', 'gif', 'svg', 'webp', 'tif']))
-                <div class="bg-cover bg-center w-16 h-16 rounded-lg"  style="background-image:url('{{$value}}') ">
-                </div>
-                @elseif(!empty($value))
-                    <span>{{__('Download File')}}</span>
-                @else
-                    -
-                @endif
-            </a>
+{{--            <a href="{{$value}}" class="mt-3" target="_blank">--}}
+{{--                @if(\Illuminate\Support\Str::contains( $value, ['jpeg', 'jpg', 'png', 'gif', 'svg', 'webp', 'tif']))--}}
+{{--                <div class="bg-cover bg-center w-16 h-16 rounded-lg"  style="background-image:url('{{$value}}') ">--}}
+{{--                </div>--}}
+{{--                @elseif(!empty($value))--}}
+{{--                    <span>{{__('Download File')}}</span>--}}
+{{--                @else--}}
+{{--                    ---}}
+{{--                @endif--}}
+{{--            </a>--}}
+                <x-splade-cell media>
+                    <ImageLightBox
+                        imagePath="{{api_image($value)}}"
+                        width="40px"
+                    />
+                </x-splade-cell>
         @else
             -
             @endif

@@ -20,10 +20,26 @@ if (!function_exists('display_image')) {
     }
 }
 
+if (!function_exists('api_image')) {
+    function api_image($path = '') {
+        if ($path) {
+            return env('API_URL') . '/' . $path;
+        }
+    }
+}
 
 if (!function_exists('vendor_image')) {
     function vendor_image($type = 'bt-vendor', $image = '')
     {
         return env('API_URL') . '/storage/' . $type . '/' . $image;
+    }
+}
+
+
+if (!function_exists('convertSnakeToTitle')) {
+    function convertSnakeToTitle($text): string
+    {
+        $text = str_replace('_', ' ', $text);
+        return ucwords($text);
     }
 }

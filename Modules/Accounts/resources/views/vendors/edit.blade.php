@@ -28,9 +28,9 @@
         <x-splade-input :label="__('Company licence expire date')" name="company_licence_expire_date" date
                         :placeholder="__('Company licence expire date')"/>
         <x-splade-input :label="__('Address')" name="address" type="text" :placeholder="__('Address')"/>
-        <x-splade-input :label="__('Id image')" name="id_image" type="text" :placeholder="__('Id image')"/>
-        <x-splade-input :label="__('Company licence image')" name="company_licence_image" type="text"
-                        :placeholder="__('Company licence image')"/>
+{{--        <x-splade-input :label="__('Id image')" name="id_image" type="text" :placeholder="__('Id image')"/>--}}
+{{--        <x-splade-input :label="__('Company licence image')" name="company_licence_image" type="text"--}}
+{{--                        :placeholder="__('Company licence image')"/>--}}
 
         <x-splade-input type="hidden" name="user.id"/>
 

@@ -10,12 +10,12 @@ use Modules\Accounts\Database\factories\WorkerFactory;
 
 class Worker extends Model
 {
-    use HasFactory, SoftDeletes;
+//    use HasFactory, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
      */
-    protected $fillable = ['user_id', 'vendor_id', 'car_plate_number', 'type', 'balance'];
+    protected $fillable = ['user_id', 'vendor_id', 'car_plate_number', 'type', 'balance', 'lat', 'lon'];
 
 
     public function user(): BelongsTo
@@ -26,5 +26,10 @@ class Worker extends Model
     public function vendor(): BelongsTo
     {
         return $this->belongsTo(Vendor::class);
+    }
+
+    public function workerAttributes()
+    {
+        return $this->hasMany(WorkerAttribute::class);
     }
 }

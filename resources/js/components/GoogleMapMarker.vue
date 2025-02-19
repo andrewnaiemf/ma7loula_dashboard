@@ -47,6 +47,10 @@ const props = defineProps({
     lng: {
         type: [String, Number],
         default: '31.233334'
+    },
+    disableDrag: {
+        type: [Boolean],
+        default: false,
     }
 });
 
@@ -55,6 +59,9 @@ const emit = defineEmits(['update:modelValue']);
 
 // Update the updateLocation function
 const updateLocation = (e) => {
+    if (props.disableDrag) {
+        return;
+    }
     let newLat, newLng;
 
     if (e.latitude && e.longitude) {

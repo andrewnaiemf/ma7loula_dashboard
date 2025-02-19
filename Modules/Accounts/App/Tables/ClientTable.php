@@ -53,7 +53,7 @@ class ClientTable extends AbstractTable
         $table
             ->withGlobalSearch(
                 label: trans('tomato-admin::global.search'),
-                columns: ['id','user_id',]
+                columns: ['id', 'user_id', 'user.name']
             )
             ->bulkAction(
                 label: trans('tomato-admin::global.crud.delete'),
@@ -68,17 +68,17 @@ class ClientTable extends AbstractTable
                 sortable: true
             )
             ->column(
-                key: 'user_id',
+                key: 'user.name',
                 label: __('User id'),
                 sortable: true
             )
             ->column(
-                key: 'default_address_id',
+                key: 'defaultAddress.name',
                 label: __('Default address id'),
                 sortable: true
             )
             ->column(
-                key: 'default_car_id',
+                key: 'defaultCar.id',
                 label: __('Default car id'),
                 sortable: true
             )

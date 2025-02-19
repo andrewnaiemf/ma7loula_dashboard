@@ -10,6 +10,7 @@ module.exports = {
         "./resources/views/**/*.blade.php",
         "./resources/js/**/*.vue",
         "./vendor/tomatophp/**/resources/views/**/*.blade.php",
+        "./packages/tomatophp/**/resources/views/**/*.blade.php",
         "./vendor/tomatophp/**/resources/js/**/*.vue",
         "./Modules/**/resources/views/**/*.blade.php",
         "./Modules/**/resources/assets/js/**/*.vue",

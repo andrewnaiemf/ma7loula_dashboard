@@ -2,16 +2,22 @@
     <x-slot:header>
         {{ __('Client') }}
     </x-slot:header>
-    <x-slot:buttons>
-        <x-tomato-admin-button :modal="true" :href="route('admin.clients.create')" type="link">
-            {{trans('tomato-admin::global.crud.create-new')}} {{__('Client')}}
-        </x-tomato-admin-button>
-    </x-slot:buttons>
+{{--    <x-slot:buttons>--}}
+{{--        <x-tomato-admin-button :modal="true" :href="route('admin.clients.create')" type="link">--}}
+{{--            {{trans('tomato-admin::global.crud.create-new')}} {{__('Client')}}--}}
+{{--        </x-tomato-admin-button>--}}
+{{--    </x-slot:buttons>--}}
 
     <div class="pb-12">
         <div class="mx-auto">
             <x-splade-table :for="$table" striped>
-                
+
+                <x-splade-cell defaultCar.id>
+                    @if ($item->defaultCar)
+                    <span>{{$item->defaultCar?->brand->name}} - {{ $item->defaultCar?->carModel->name }} - {{ $item->defaultCar?->year }}</span>
+                    @endif
+                </x-splade-cell>
+
                 <x-splade-cell actions>
                     <div class="flex justify-start">
                         <x-tomato-admin-button success type="icon" title="{{trans('tomato-admin::global.crud.view')}}" modal :href="route('admin.clients.show', $item->id)">

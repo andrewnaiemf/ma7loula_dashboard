@@ -1,64 +1,45 @@
-<tbody class="divide-y divide-zinc-100 dark:divide-zinc-600 bg-white dark:bg-zinc-800">
+<tbody class="divide-y divide-gray-200 dark:divide-gray-600 bg-white dark:bg-gray-800">
     @forelse($table->resource as $itemKey => $item)
         <tr
             :class="{
-                'bg-zinc-50 dark:bg-zinc-700 ': table.striped && @js($itemKey) % 2,
-                'hover:bg-zinc-100 dark:hover:bg-zinc-800': table.striped,
-                'hover:bg-zinc-50 dark:hover:bg-zinc-900 ': !table.striped
+                'bg-gray-50 dark:bg-gray-700 ': table.striped && @js($itemKey) % 2,
+                'hover:bg-gray-100 dark:hover:bg-gray-600': table.striped,
+                'hover:bg-gray-50 dark:hover:bg-gray-800 ': !table.striped
             }"
+            class="tr-body"
         >
             @if($hasBulkActions = $table->hasBulkActions())
-                @php $itemPrimaryKey = $table->findPrimaryKey($item) @endphp
-                <td width="64" class="text-xs px-6 py-4" :class="{'bg-zinc-200 dark:bg-zinc-600': table.itemIsSelected(@js($itemPrimaryKey))}">
-                    <div class="h-full">
-                        <input
-                            @change="(e) => table.setSelectedItem(@js($itemPrimaryKey), e.target.checked)"
-                            :checked="table.itemIsSelected(@js($itemPrimaryKey))"
-                            :disabled="table.allItemsFromAllPagesAreSelected"
-                            class="dark:bg-zinc-500 border-zinc-300 rounded text-primary-600 shadow-sm focus:border-primary-300 focus:ring focus:ring-primary-200 focus:ring-opacity-50 disabled:opacity-50"
-                            name="table-row-bulk-action"
-                            type="checkbox"
-                            value="{{ $itemPrimaryKey }}"
-                        />
-                    </div>
+                <td width="64" class="text-xs px-6 py-4 border-b border-gray-200 dark:border-gray-500">
+                    @php $itemPrimaryKey = $table->findPrimaryKey($item) @endphp
+                    <input
+                        @change="(e) => table.setSelectedItem(@js($itemPrimaryKey), e.target.checked)"
+                        :checked="table.itemIsSelected(@js($itemPrimaryKey))"
+                        :disabled="table.allItemsFromAllPagesAreSelected"
+                        class="rounded dark:bg-gray-500 border-gray-300 dark:border-gray-600 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 disabled:opacity-50"
+                        name="table-row-bulk-action"
+                        type="checkbox"
+                        value="{{ $itemPrimaryKey }}"
+                    />
                 </td>
             @endif
 
             @foreach($table->columns() as $column)
-                @if($column->key === 'actions')
-                    <td
-                        @if($table->rowLinks->has($itemKey))
-                            @click="(event) => table.visit(@js($table->rowLinks->get($itemKey)), @js($table->rowLinkType), event)"
-                        @endif
-                        v-show="table.columnIsVisible(@js($column->key))"
-                        :class="{
-                            'bg-zinc-200 dark:bg-zinc-600': table.itemIsSelected(@js($itemPrimaryKey??null))}
-                        "
-                        class="table_action md:sticky w-0 last:before:hidden md:last:before:block md:last:before:h-full md:last:before:top-0 md:ltr:last:before:left-[-15px] md:rtl:last:before:right-[-15px] md:last:before:absolute md:last:before:w-[15px] ltr:last:border-l last:border-zinc-200 rtl:last:border-r dark:last:border-zinc-700 rtl:left-0 ltr:right-0 bg-white dark:bg-zinc-800 table_action_hover whitespace-nowrap ltr:capitalize text-sm @if($loop->first && $hasBulkActions) pr-6 @else px-6 @endif py-4 @if($column->highlight) text-zinc-900 dark:text-white font-medium text-left rtl:text-right @else text-zinc-500 dark:text-zinc-200 @endif @if($table->rowLinks->has($itemKey)) cursor-pointer @endif {{ $column->classes }}"
-                    >
-                        @isset(${'spladeTableCell' . $column->keyHash()})
-                            {{ ${'spladeTableCell' . $column->keyHash()}($item, $itemKey) }}
-                        @else
-                            {!! nl2br(e($getColumnDataFromItem($item, $column))) !!}
-                        @endisset
-                    </td>
-                @else
-                    <td
-                        @if($table->rowLinks->has($itemKey))
-                            @click="(event) => table.visit(@js($table->rowLinks->get($itemKey)), @js($table->rowLinkType), event)"
-                        @endif
-                        v-show="table.columnIsVisible(@js($column->key))"
-                        :class="{'bg-zinc-200 dark:bg-zinc-600': table.itemIsSelected(@js($itemPrimaryKey??null))}"
-                        class=" table_action_hover whitespace-nowrap ltr:capitalize text-sm   @if($loop->first && $hasBulkActions) pr-6 @else px-6 @endif py-4 @if($column->highlight) text-zinc-900 dark:text-white font-medium text-left rtl:text-right @else text-zinc-500 dark:text-zinc-200 @endif @if($table->rowLinks->has($itemKey)) cursor-pointer @endif {{ $column->classes }}"
-                    >
-                        @isset(${'spladeTableCell' . $column->keyHash()})
-                            {{ ${'spladeTableCell' . $column->keyHash()}($item, $itemKey) }}
-                        @else
-                            {!! nl2br(e($getColumnDataFromItem($item, $column))) !!}
-                        @endisset
-                    </td>
-                @endif
-
+                <td
+                    @if($table->rowLinks->has($itemKey))
+                        @click="(event) => table.visit(@js($table->rowLinks->get($itemKey)), @js($table->rowLinkType), event)"
+                    @endif
+                    v-show="table.columnIsVisible(@js($column->key))"
+                    :class="{
+                        'table_action':table.striped && @js($itemKey) % 2
+                    }"
+                    class="md:last:sticky last:w-0 table_shadow rtl:last:border-r last:border-l border-b border-gray-200 dark:border-gray-500 rtl:last:left-0 ltr:last:right-0 last:bg-white last:dark:bg-gray-800 table_action_hover whitespace-nowrap ltr:capitalize text-sm @if($loop->first && $hasBulkActions) pr-6 @else px-10 @endif py-4 @if($column->highlight) text-gray-900 dark:text-white font-medium @else text-gray-500 dark:text-gray-200 @endif @if($table->rowLinks->has($itemKey)) cursor-pointer @endif {{ $column->classes }}"
+                >
+                    @isset(${'spladeTableCell' . $column->keyHash()})
+                        {{ ${'spladeTableCell' . $column->keyHash()}($item, $itemKey) }}
+                    @else
+                        {!! nl2br(e($getColumnDataFromItem($item, $column))) !!}
+                    @endisset
+                </td>
             @endforeach
         </tr>
     @empty
@@ -67,14 +48,9 @@
                 @if(isset($emptyState) && !!$emptyState)
                     {{ $emptyState }}
                 @else
-                    <div class="py-12">
-                        <div class="flex flex-col justify-center items-center my-2 text-danger-500">
-                            <x-heroicon-s-x-circle class="w-16 h-16" />
-                        </div>
-                        <p class="text-zinc-700 dark:text-zinc-200 px-6  font-medium text-sm text-center">
-                            {{ __('There are no items to show.') }}
-                        </p>
-                    </div>
+                    <p class="text-gray-700 px-6 py-12 font-medium text-sm text-center">
+                        {{ __('There are no items to show.') }}
+                    </p>
                 @endif
             </td>
         </tr>

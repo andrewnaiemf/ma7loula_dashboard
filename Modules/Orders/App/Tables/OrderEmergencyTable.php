@@ -34,13 +34,17 @@ class OrderEmergencyTable extends AbstractTable
             label: __('Vendor'),
         )
             ->column(
-                key: 'worker.name',
+                key: 'worker.user.name',
                 label: __('Worker'),
             )
             ->column(
                 key: 'description',
                 label: __('Description'),
-            );
+            )
+            ->column(
+            key: 'location',
+            label: __('Location'),
+        );
 
     }
 }

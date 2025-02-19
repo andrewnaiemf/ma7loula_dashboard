@@ -61,3 +61,14 @@ Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(functio
     Route::post('admin/clients/{model}', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'update'])->name('clients.update');
     Route::delete('admin/clients/{model}', [\Modules\Accounts\App\Http\Controllers\ClientController::class, 'destroy'])->name('clients.destroy');
 });
+
+Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
+    Route::get('admin/workers', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'index'])->name('workers.index');
+    Route::get('admin/workers/api', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'api'])->name('workers.api');
+    Route::get('admin/workers/create', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'create'])->name('workers.create');
+    Route::post('admin/workers', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'store'])->name('workers.store');
+    Route::get('admin/workers/{model}', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'show'])->name('workers.show');
+    Route::get('admin/workers/{model}/edit', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'edit'])->name('workers.edit');
+    Route::post('admin/workers/{model}', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'update'])->name('workers.update');
+    Route::delete('admin/workers/{model}', [\Modules\Accounts\App\Http\Controllers\WorkerController::class, 'destroy'])->name('workers.destroy');
+});

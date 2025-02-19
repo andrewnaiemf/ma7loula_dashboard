@@ -3,6 +3,7 @@
 namespace Modules\Orders\App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -61,8 +62,23 @@ class Order extends Model
     protected $casts = [
         'has_service' => 'boolean',
         'delivery_time' => 'datetime',
+        'created_at' => 'datetime',
     ];
 
+
+    protected function createdAt(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => date('d-m-Y H:i A', strtotime($value)),
+        );
+    }
+
+    protected function deliveryTime(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => date('d-m-Y H:i A', strtotime($value)),
+        );
+    }
 
     public function user()
     {
@@ -104,7 +120,7 @@ class Order extends Model
 
     public function rate()
     {
-        return $this->hasMany(OrderRate::class);
+        return $this->hasOne(OrderRate::class);
     }
 
     public function vendorOrders()
@@ -119,7 +135,7 @@ class Order extends Model
 
     public function emergencyOrder()
     {
-        return $this->hasMany(OrderEmergency::class);
+        return $this->hasOne(OrderEmergency::class);
     }
 
     public function workers(): BelongsToMany

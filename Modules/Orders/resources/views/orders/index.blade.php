@@ -12,8 +12,8 @@
         <div class="mx-auto">
             <x-splade-table :for="$table" striped>
                 <x-splade-cell has_service>
-    <x-tomato-admin-row table type="bool" :value="$item->has_service" />
-</x-splade-cell>
+                  <x-tomato-admin-row table type="bool" :value="$item->has_service" />
+                </x-splade-cell>
 
                 <x-splade-cell car>
                     <span>
@@ -42,9 +42,8 @@
                         <span class="bg-red-500 text-white px-2 rounded-lg">{{  __('Cancelled') }}</span>
                     @endif
                 </x-splade-cell>
-
                 <x-splade-cell actions>
-                    <div class="flex justify-start">
+                    <div class="flex justify-start qts_tooltip">
                         <x-tomato-admin-button success type="icon" title="{{trans('tomato-admin::global.crud.view')}}" :href="route('admin.orders.show', $item->id)">
                             <x-heroicon-s-eye class="h-6 w-6"/>
                         </x-tomato-admin-button>

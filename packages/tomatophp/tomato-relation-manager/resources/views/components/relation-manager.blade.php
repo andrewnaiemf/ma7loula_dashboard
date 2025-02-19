@@ -27,7 +27,7 @@ use \TomatoPHP\TomatoRelationManager\View\Components\RelationManager;
         </div>
         @foreach(RelationManager::$managers as $relation)
 
-            <div v-show="data.tab === '{{$relation->name}}'" class="border bg-white shadow-sm rounded-lg py-4 px-4 ">
+            <div v-show="data.tab === '{{$relation->name}}'" class=" ">
                 <div class="">
 
 
@@ -101,7 +101,7 @@ use \TomatoPHP\TomatoRelationManager\View\Components\RelationManager;
                         <div class="relative text-center">
                             <div class="flex items-center justify-center">
                                 <div
-                                    class="flex flex-col items-center justify-center flex-1 p-6 mx-auto space-y-6 text-center bg-white filament-tables-empty-state rounded-lg">
+                                    class="flex flex-col items-center justify-center flex-1 p-6 mx-auto space-y-6 text-center bg-white filament-tables-empty-state rounded-lg dark:bg-zinc-800">
                                     <div
                                         class="flex items-center justify-center w-16 h-16 rounded-full text-primary-500 bg-primary-50">
                                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"

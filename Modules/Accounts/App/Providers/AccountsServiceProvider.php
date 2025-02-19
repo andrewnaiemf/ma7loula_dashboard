@@ -26,9 +26,19 @@ class AccountsServiceProvider extends ServiceProvider
         \TomatoPHP\TomatoAdmin\Facade\TomatoMenu::register([
             \TomatoPHP\TomatoAdmin\Services\Contracts\Menu::make()
                 ->group('Accounts')
-                ->label('Vendor')
+                ->label(__('Vendors'))
                 ->icon('bx bx-circle')
                 ->route('admin.vendors.index'),
+            \TomatoPHP\TomatoAdmin\Services\Contracts\Menu::make()
+                ->group('Accounts')
+                ->label(__('Workers'))
+                ->icon('bx bx-circle')
+                ->route('admin.workers.index'),
+            \TomatoPHP\TomatoAdmin\Services\Contracts\Menu::make()
+                ->group('Accounts')
+                ->label(__('Clients'))
+                ->icon('bx bx-circle')
+                ->route('admin.clients.index'),
         ]);
 
 
