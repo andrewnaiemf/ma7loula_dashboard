@@ -9,7 +9,6 @@ use Modules\Orders\Database\factories\OrderRateFactory;
 
 class OrderRate extends Model
 {
-    use SoftDeletes;
 
     protected $fillable = [
         'order_id',
