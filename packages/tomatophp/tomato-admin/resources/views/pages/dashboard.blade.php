@@ -48,6 +48,15 @@
             @endif
         </div>
 
+            <div>
+                <dashboard-charts
+                    :orders-by-type="{{ json_encode($ordersByType) }}"
+                    :orders-by-status="{{ json_encode($ordersByStatus) }}"
+                    :monthly-revenue="{{ json_encode($monthlyRevenue) }}"
+                    :vendor-performance="{{ json_encode($vendorPerformance) }}"
+                />
+            </div>
+
         @foreach(\TomatoPHP\TomatoAdmin\Facade\TomatoSlot::getDashboardBottom() as $item)
             @include($item)
         @endforeach

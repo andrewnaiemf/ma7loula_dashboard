@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Accounts\App\Models\Address;
 use Modules\Accounts\App\Models\User;
 use Modules\Accounts\App\Models\UserCar;
@@ -37,6 +38,7 @@ use Modules\Products\App\Models\Service;
  */
 class Order extends Model
 {
+    use SoftDeletes;
     /**
      * @var array
      */
@@ -105,7 +107,7 @@ class Order extends Model
     {
         return $this->belongsToMany(Product::class, 'order_product')
             ->withTimestamps()
-            ->withPivot(['unit_price', 'qty', 'total']);
+            ->withPivot(['unit_price', 'qty', 'total', 'vendor_id', 'product_id']);
     }
 
     public function vendors(): BelongsToMany

@@ -16,8 +16,9 @@
 
         <x-tomato-admin-row :label="__('Delivery Time')" :value="$model->delivery_time" type="date"/>
 
-        <x-tomato-admin-row :label="__('Has service')" :value="$model->has_service ? __('Yes') : __('No')"
-                            type="string"/>
+        @if ($model->address)
+            <x-tomato-admin-row :label="__('Address')" :value="$model->address->name" type="string"/>
+        @endif
 
         <x-tomato-admin-row :label="__('Payment method')" :value="$model->payment_method" type="string"/>
 
@@ -64,7 +65,7 @@
         <div>
             <div class="flex items-center justify-between gap-x-3 bg-gray-200 py-1 px-2 mb-1 dark:bg-zinc-700">
                 <dt class="inline-flex items-center gap-x-3"><span
-                        class="text-sm font-medium leading-6 text-zinc-950 dark:text-white"> Vendor </span></dt>
+                        class="text-sm font-medium leading-6 text-zinc-950 dark:text-white"> Vendor(s) </span></dt>
             </div>
             <div class="grid gap-y-2 px-2">
                 <div class="flex fi-in-text">
@@ -98,7 +99,9 @@
                             <div
                                 class="inline-flex items-center gap-1.5 text-sm leading-6 text-zinc-950 dark:text-white capitalize">
                                 @if ($model->emergencyOrder->worker)
-                                    <span class="text-blue-600"> <x-splade-link href="{{route('admin.workers.show', $model->emergencyOrder->worker->id) }}" modal>
+                                    <span class="text-blue-600"> <x-splade-link
+                                            href="{{route('admin.workers.show', $model->emergencyOrder->worker->id) }}"
+                                            modal>
                                             {{ $model->emergencyOrder->worker->user->name }}
                                         </x-splade-link> </span>
                                 @else
@@ -113,7 +116,8 @@
             <div>
                 <div class="flex items-center justify-between gap-x-3 bg-gray-200 py-1 px-2 mb-1 dark:bg-zinc-700">
                     <dt class="inline-flex items-center gap-x-3"><span
-                            class="text-sm font-medium leading-6 text-zinc-950 dark:text-white"> Emergency Description </span></dt>
+                            class="text-sm font-medium leading-6 text-zinc-950 dark:text-white"> Emergency Description </span>
+                    </dt>
                 </div>
                 <div class="grid gap-y-2 px-2">
                     <div class="flex fi-in-text">
@@ -121,7 +125,7 @@
                             <div
                                 class="inline-flex items-center gap-1.5 text-sm leading-6 text-zinc-950 dark:text-white capitalize">
                                 @if ($model->emergencyOrder->description)
-                                  <span>{{ $model->emergencyOrder->description }}</span>
+                                    <span>{{ $model->emergencyOrder->description }}</span>
                                 @else
                                     -
                                 @endif
@@ -134,7 +138,8 @@
             <div>
                 <div class="flex items-center justify-between gap-x-3 bg-gray-200 py-1 px-2 mb-1 dark:bg-zinc-700">
                     <dt class="inline-flex items-center gap-x-3"><span
-                            class="text-sm font-medium leading-6 text-zinc-950 dark:text-white"> Emergency Location </span></dt>
+                            class="text-sm font-medium leading-6 text-zinc-950 dark:text-white"> Emergency Location </span>
+                    </dt>
                 </div>
                 <div class="grid gap-y-2 px-2">
                     <div class="flex fi-in-text">
@@ -152,10 +157,10 @@
                 </div>
             </div>
         @endif
-    {{-- End Emergency Order Condition --}}
+        {{-- End Emergency Order Condition --}}
 
 
-{{--   Rate Section     --}}
+        {{--   Rate Section     --}}
         <div>
             <div class="flex items-center justify-between gap-x-3 bg-gray-200 py-1 px-2 mb-1 dark:bg-zinc-700">
                 <dt class="inline-flex items-center gap-x-3"><span
@@ -167,7 +172,7 @@
                         <div
                             class="inline-flex items-center gap-1.5 text-sm leading-6 text-zinc-950 dark:text-white capitalize">
                             @if ($model->rate)
-                              <span>{{ $model->rate->comment }}</span>
+                                <span>{{ $model->rate->comment }}</span>
                             @else
                                 -
                             @endif
@@ -176,20 +181,153 @@
                 </div>
             </div>
         </div>
-{{--  End Rate --}}
-
+        {{--  End Rate --}}
     </div>
 
-{{--    <div class="mt-4">--}}
-{{--        <x-tomato-relation-manager :model="$model" :relations="[--}}
-{{--        \Modules\Orders\App\RelationManager\ProductsRelation::class,--}}
-{{--//        \Modules\Orders\App\RelationManager\OrderEmergencyRelation::class,--}}
-{{--//        \Modules\Orders\App\RelationManager\OrderVendorsRelation::class,--}}
-{{--        \Modules\Orders\App\RelationManager\OrderWinchRelation::class,--}}
-{{--//        \Modules\Orders\App\RelationManager\ServicesRelation::class,--}}
-{{--//        \Modules\Orders\App\RelationManager\RateRelation::class,--}}
-{{--    ]"/>--}}
-{{--    </div>--}}
+    @if ($model->products->count())
+        <h2 class="text-center text-2xl mt-2 mb-2 bg-gray-200 dark:bg-zinc-700 p-2">{{ __('Order Products') }}</h2>
+
+
+
+        <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+            <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Product') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Vendor') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('QTY') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Unit Price') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Total') }}
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach ($model->products as $orderProduct)
+                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
+                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                            <x-splade-link
+                                href="{{route('admin.products.show',  $orderProduct->pivot->product_id) }}" modal>
+                                {{ $orderProduct->name  }}
+                            </x-splade-link>
+                        </th>
+                        <td class="px-6 py-4">
+                            <x-splade-link
+                                href="{{route('admin.vendors.show',  $orderProduct->pivot->vendor_id) }}" modal>
+                                {{ $orderProduct->vendor->name  }}
+                            </x-splade-link>
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ $orderProduct->pivot->qty }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ $orderProduct->pivot->unit_price }} {{ __('EGP') }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ $orderProduct->pivot->total }} {{ __('EGP') }}
+                        </td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+
+    @endif
+
+    @if ($model->winchOrder->count())
+        <h2 class="text-center text-2xl mt-2 mb-2 bg-gray-200 dark:bg-zinc-700 p-2">{{ __('Order Winch Info') }}</h2>
+
+
+
+        <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+            <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Vendor') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Worker') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('From') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('To') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Distance') }}
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{ __('Duration') }}
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach ($model->winchOrder as $winchOrder)
+                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
+                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                            <x-splade-link
+                                href="{{route('admin.vendors.show',  $winchOrder->vendor_id) }}" modal>
+                                {{ $winchOrder->vendor->name  }}
+                            </x-splade-link>
+                        </th>
+                        <td class="px-6 py-4">
+                            <x-splade-link
+                                href="{{route('admin.workers.show',  $winchOrder->worker_id) }}" modal>
+                                {{ $winchOrder->worker->user->name  }}
+                            </x-splade-link>
+                        </td>
+                        <td class="px-6 py-4">
+                            {{$winchOrder->from_text}}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{$winchOrder->to_text}}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{$winchOrder->distance_in_meters}} {{__(' Meter')}}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{$winchOrder->duration_in_minutes}} {{__(' Minute')}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="5">
+                            <div>
+                                <RouteMap
+                                    :start-location="{{ json_encode(['lat' => (float) $winchOrder->from_lat, 'lng' => (float) $winchOrder->from_lon]) }}"
+                                    :end-location="{{ json_encode(['lat' => (float) $winchOrder->to_lat, 'lng' => (float) $winchOrder->to_lon]) }}"
+                                />
+                            </div>
+
+                        </td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+
+
+    @endif
+
+    {{--    <div class="mt-4">--}}
+    {{--        <x-tomato-relation-manager :model="$model" :relations="[--}}
+    {{--        \Modules\Orders\App\RelationManager\ProductsRelation::class,--}}
+    {{--//        \Modules\Orders\App\RelationManager\OrderEmergencyRelation::class,--}}
+    {{--//        \Modules\Orders\App\RelationManager\OrderVendorsRelation::class,--}}
+    {{--        \Modules\Orders\App\RelationManager\OrderWinchRelation::class,--}}
+    {{--//        \Modules\Orders\App\RelationManager\ServicesRelation::class,--}}
+    {{--//        \Modules\Orders\App\RelationManager\RateRelation::class,--}}
+    {{--    ]"/>--}}
+    {{--    </div>--}}
 
 
 </x-tomato-admin-container>

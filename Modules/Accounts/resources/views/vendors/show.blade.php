@@ -5,11 +5,6 @@
 
         <x-tomato-admin-row :label="__('User')" :value="$model->User->id" type="text"/>
 
-
-        <x-tomato-admin-row :label="__('Lat')" :value="$model->lat" type="string"/>
-
-        <x-tomato-admin-row :label="__('Lon')" :value="$model->lon" type="string"/>
-
         <x-tomato-admin-row :label="__('Tax no')" :value="$model->tax_no" type="string"/>
 
         <x-tomato-admin-row :label="__('Company licence no')" :value="$model->company_licence_no" type="string"/>
@@ -23,6 +18,18 @@
 
         <x-tomato-admin-row :label="__('Company licence image')" :value="api_image('storage/bt-vendor/'.$model->company_licence_image)" type="image"/>
 
+    </div>
+
+    <div class="w-full mt-4">
+        <div class="flex items-center justify-between gap-x-3 bg-gray-200 py-1 px-2 mb-2 dark:bg-zinc-700">
+            <dt class="inline-flex items-center gap-x-3"><span
+                    class="text-sm font-medium leading-6 text-zinc-950 dark:text-white"> Lat/Lng </span></dt>
+        </div>
+        <GoogleMapMarker
+            :lat="{{$model->lat}}"
+            :lng="{{$model->lon}}"
+            :disableDrag="true"
+        />
     </div>
 {{--    <div class="flex justify-start gap-2 pt-3">--}}
 {{--        <x-tomato-admin-button warning label="{{__('Edit')}}" :href="route('admin.vendors.edit', $model->id)"/>--}}

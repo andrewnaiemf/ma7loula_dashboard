@@ -12,8 +12,8 @@
         <div class="mx-auto">
             <x-splade-table :for="$table" striped>
                 <x-splade-cell stock>
-    <x-tomato-admin-row table type="number" :value="$item->stock" />
-</x-splade-cell>
+                    {{$item->stock}}
+                </x-splade-cell>
                 <x-splade-cell status>
                     @if($item->status == 'published')
                         <span class="px-2 py-1 font-medium rounded-full text-white bg-emerald-500">{{__('Published')}}</span>

@@ -26,8 +26,8 @@ class OrdersServiceProvider extends ServiceProvider
         \TomatoPHP\TomatoAdmin\Facade\TomatoMenu::register([
             \TomatoPHP\TomatoAdmin\Services\Contracts\Menu::make()
                 ->group('Orders')
-                ->label('Order')
-                ->icon('bx bx-circle')
+                ->label(__('Orders'))
+                ->icon('bx bxs-truck')
                 ->route('admin.orders.index'),
         ]);
 

@@ -4,6 +4,7 @@ namespace Modules\Accounts\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Orders\App\Models\Order;
 
 /**
  * @property string $id
@@ -41,6 +42,11 @@ class User extends Model
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
     }
 
 }

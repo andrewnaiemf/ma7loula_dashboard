@@ -32,6 +32,8 @@ import { MdEditor, MdPreview } from 'md-editor-v3';
 import 'md-editor-v3/lib/style.css';
 import ImageLightBox from "./components/ImageLightBox.vue";
 import GoogleMapMarker from "./components/GoogleMapMarker.vue";
+import RouteMap from "@/components/RouteMap.vue";
+import DashboardCharts from "@/components/DashboardCharts.vue";
 
 
 createApp({
@@ -63,4 +65,6 @@ createApp({
     .component("MdPreview", MdPreview)
     .component('ImageLightBox', ImageLightBox)
     .component('GoogleMapMarker', GoogleMapMarker)
+    .component('RouteMap', RouteMap)
+    .component('DashboardCharts', DashboardCharts)
     .mount(el);

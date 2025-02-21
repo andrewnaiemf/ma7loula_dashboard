@@ -20,6 +20,18 @@ class OrderTable extends AbstractTable
         if(!$query){
             $this->query = \Modules\Orders\App\Models\Order::query();
         }
+
+        if (request()->has('status') && !empty(request()->get('status')) && request()->get('status') != 'all') {
+            $this->query->where('status', request()->get('status'));
+        }
+
+        if(request()->has('from') && !empty(request()->get('from'))){
+            $this->query->whereDate('created_at', '>=', request()->get('from'));
+        }
+
+        if (request()->has('to') && !empty(request()->get('to'))) {
+            $this->query->whereDate('created_at', '<=', request()->get('to'));
+        }
     }
 
     /**
@@ -53,7 +65,7 @@ class OrderTable extends AbstractTable
         $table
             ->withGlobalSearch(
                 label: trans('tomato-admin::global.search'),
-                columns: ['id',]
+                columns: ['id', 'user.name']
             )
             ->bulkAction(
                 label: trans('tomato-admin::global.crud.delete'),
@@ -87,6 +99,11 @@ class OrderTable extends AbstractTable
 //                label: __('Address id'),
 //                sortable: true
 //            )
+            ->column(
+                key: 'created_at',
+                label: __('Created At'),
+                sortable: true
+            )
             ->column(
                 key: 'status',
                 label: __('Status'),
@@ -135,6 +152,11 @@ class OrderTable extends AbstractTable
             ->column(
                 key: 'total',
                 label: __('Total'),
+                sortable: true
+            )
+            ->column(
+                key: 'delivery_time',
+                label: __('Delivered Time'),
                 sortable: true
             )
 //            ->column(

@@ -4,14 +4,14 @@ namespace TomatoPHP\TomatoAdmin\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProfileUpdateRequest;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Redirect;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
+use Modules\Accounts\App\Models\Client;
+use Modules\Accounts\App\Models\User;
+use Modules\Accounts\App\Models\Vendor;
+use Modules\Orders\App\Models\Order;
+use Modules\Orders\App\Models\OrderVendor;
 
 class DashboardController extends Controller
 {
@@ -20,7 +20,36 @@ class DashboardController extends Controller
      */
     public function index(): View
     {
-        return view('tomato-admin::pages.dashboard');
+        // Orders by type
+        $ordersByType = Order::selectRaw('type, COUNT(*) as count')
+            ->groupBy('type')
+            ->get();
+
+        // Orders by status
+        $ordersByStatus = Order::selectRaw('status, COUNT(*) as count')
+            ->groupBy('status')
+            ->get();
+
+        // Monthly revenue
+        $monthlyRevenue = Order::selectRaw('DATE_FORMAT(created_at, "%Y-%m") as month, SUM(total) as revenue')
+            ->where('status', 'completed')
+            ->groupBy('month')
+            ->orderBy('month')
+            ->get();
+
+        // Vendor performance
+        $vendorPerformance = OrderVendor::selectRaw('vendors.name, COUNT(*) as orders_count, AVG(order_rates.worker) as rating')
+            ->join('vendors', 'order_vendors.vendor_id', '=', 'vendors.id')
+            ->leftJoin('order_rates', 'order_vendors.order_id', '=', 'order_rates.order_id')
+            ->groupBy('vendors.id', 'vendors.name')
+            ->get();
+
+        return view('tomato-admin::pages.dashboard', compact(
+            'ordersByType',
+            'ordersByStatus',
+            'monthlyRevenue',
+            'vendorPerformance'
+        ));
     }
 
     public function switchLang(Request $request){
@@ -45,6 +74,38 @@ class DashboardController extends Controller
         }
 
         return redirect()->back();
+
+    }
+
+    public function getOrderStats()
+    {
+        return Order::selectRaw('COUNT(*) as count, DATE_FORMAT(created_at, "%Y-%m") as month')
+            ->groupBy('month')
+            ->orderBy('month')
+            ->get();
+
+    }
+
+    public function getVendorStats()
+    {
+        return [['name' => 'test', 'revenue' => 10]];
+        return Vendor::withCount('orders')
+            ->withSum('orders', 'total_amount')
+            ->get()
+            ->map(function ($vendor) {
+                return [
+                    'name' => $vendor->name,
+                    'revenue' => $vendor->orders_sum_total_amount ?? 0
+                ];
+            });
+
+    }
+
+    public function getClientStats()
+    {
+        return User::selectRaw('COUNT(*) as count, role_id')
+            ->groupBy('role_id')
+            ->get();
 
     }
 

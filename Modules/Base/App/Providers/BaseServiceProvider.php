@@ -4,6 +4,13 @@ namespace Modules\Base\App\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Modules\Accounts\App\Models\Client;
+use Modules\Accounts\App\Models\Vendor;
+use Modules\Accounts\App\Models\Worker;
+use Modules\Orders\App\Models\Order;
+use TomatoPHP\TomatoAdmin\Facade\TomatoSlot;
+use TomatoPHP\TomatoAdmin\Facade\TomatoWidget;
+use TomatoPHP\TomatoAdmin\Services\Contracts\Widget;
 
 class BaseServiceProvider extends ServiceProvider
 {
@@ -22,6 +29,35 @@ class BaseServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/migrations'));
+
+        TomatoWidget::register([
+            Widget::make()
+                ->title(__('Client'))
+                ->icon('bx bxs-user')
+                ->counter(Client::count()),
+        ]);
+
+        TomatoWidget::register([
+            Widget::make()
+                ->title(__('Vendor'))
+                ->icon('bx bxs-briefcase')
+                ->counter(Vendor::count()),
+        ]);
+
+        TomatoWidget::register([
+            Widget::make()
+                ->title(__('Worker'))
+                ->icon('bx bxs-hard-hat')
+                ->counter(Worker::count()),
+        ]);
+
+        TomatoWidget::register([
+            Widget::make()
+                ->title(__('Order'))
+                ->icon('bx bxs-cart')
+                ->counter(Order::count()),
+        ]);
+
     }
 
     /**
@@ -30,7 +66,7 @@ class BaseServiceProvider extends ServiceProvider
     public function register(): void
     {
         require_once __DIR__ . '/../Helpers/general.php';
-        
+
         $this->app->register(RouteServiceProvider::class);
     }
 
