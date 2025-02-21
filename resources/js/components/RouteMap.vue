@@ -32,8 +32,9 @@ export default {
             map: null,
             path: null,
             markers: [],
-            animationDots: [],
-            animationFrame: null
+            carMarker: null,
+            animationFrame: null,
+            startTime: null
         };
     },
     mounted() {
@@ -48,13 +49,15 @@ export default {
         if (this.path) {
             this.path.setMap(null);
         }
-        this.animationDots.forEach(dot => dot.setMap(null));
+        if (this.carMarker) {
+            this.carMarker.setMap(null);
+        }
     },
     methods: {
         loadGoogleMapsScript() {
             if (!window.google) {
                 const script = document.createElement('script');
-                script.src = `https://maps.googleapis.com/maps/api/js?key=${this.apiKey}`;
+                script.src = `https://maps.googleapis.com/maps/api/js?key=${this.apiKey}&libraries=geometry`;
                 script.async = true;
                 script.defer = true;
                 script.onload = () => {
@@ -132,50 +135,75 @@ export default {
 
             this.path.setMap(this.map);
 
+            // Create car marker
+            this.carMarker = new google.maps.Marker({
+                map: this.map,
+                position: this.startLocation,
+                icon: {
+                    path: 'M 25,10 L 30,10 L 30,15 L 25,15 z', // Simple car shape
+                    fillColor: '#2196F3',
+                    fillOpacity: 1,
+                    strokeColor: '#ffffff',
+                    strokeWeight: 1,
+                    scale: 1.5,
+                    anchor: new google.maps.Point(27.5, 12.5)
+                }
+            });
+
             // Start animation
-            this.animateDots();
+            this.animateCar();
         },
-        animateDots() {
-            const numDots = 5;
+        animateCar() {
             const duration = 3000; // Animation duration in milliseconds
             const start = performance.now();
-
-            // Create dots if they don't exist
-            if (this.animationDots.length === 0) {
-                for (let i = 0; i < numDots; i++) {
-                    const dot = new google.maps.Marker({
-                        map: this.map,
-                        icon: {
-                            path: google.maps.SymbolPath.CIRCLE,
-                            scale: 4,
-                            fillColor: '#FFFFFF',
-                            fillOpacity: 0.8,
-                            strokeColor: '#2196F3',
-                            strokeWeight: 2
-                        }
-                    });
-                    this.animationDots.push(dot);
-                }
-            }
+            this.startTime = start;
 
             const animate = (currentTime) => {
-                const elapsed = currentTime - start;
-                const progress = (elapsed % duration) / duration;
+                const elapsed = currentTime - this.startTime;
+                const progress = Math.min(elapsed / duration, 1);
 
-                this.animationDots.forEach((dot, index) => {
-                    const dotProgress = (progress + index / numDots) % 1;
-                    const position = google.maps.geometry.spherical.interpolate(
-                        this.startLocation,
-                        this.endLocation,
-                        dotProgress
+                // Use easing function for smoother animation
+                const easedProgress = this.easeInOutCubic(progress);
+
+                const position = google.maps.geometry.spherical.interpolate(
+                    this.startLocation,
+                    this.endLocation,
+                    easedProgress
+                );
+
+                // Calculate heading for car rotation
+                if (progress < 1) {
+                    const heading = google.maps.geometry.spherical.computeHeading(
+                        position,
+                        this.endLocation
                     );
-                    dot.setPosition(position);
-                });
 
-                this.animationFrame = requestAnimationFrame(animate);
+                    // Update car icon with rotation
+                    const icon = this.carMarker.getIcon();
+                    icon.rotation = heading;
+                    this.carMarker.setIcon(icon);
+                }
+
+                this.carMarker.setPosition(position);
+
+                if (progress < 1) {
+                    this.animationFrame = requestAnimationFrame(animate);
+                } else {
+                    // Animation complete, restart after delay
+                    setTimeout(() => {
+                        this.carMarker.setPosition(this.startLocation);
+                        this.startTime = performance.now();
+                        this.animationFrame = requestAnimationFrame(animate);
+                    }, 1000);
+                }
             };
 
             this.animationFrame = requestAnimationFrame(animate);
+        },
+        easeInOutCubic(t) {
+            return t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
         }
     }
 };

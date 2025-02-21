@@ -275,16 +275,24 @@
                 @foreach ($model->winchOrder as $winchOrder)
                     <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
                         <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                            @if ($winchOrder->vendor)
                             <x-splade-link
                                 href="{{route('admin.vendors.show',  $winchOrder->vendor_id) }}" modal>
                                 {{ $winchOrder->vendor->name  }}
                             </x-splade-link>
+                            @else
+                                -
+                            @endif
                         </th>
                         <td class="px-6 py-4">
+                            @if ($winchOrder->worker)
                             <x-splade-link
                                 href="{{route('admin.workers.show',  $winchOrder->worker_id) }}" modal>
                                 {{ $winchOrder->worker->user->name  }}
                             </x-splade-link>
+                            @else
+                                -
+                            @endif
                         </td>
                         <td class="px-6 py-4">
                             {{$winchOrder->from_text}}
@@ -300,7 +308,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <td colspan="5">
+                        <td colspan="6">
                             <div>
                                 <RouteMap
                                     :start-location="{{ json_encode(['lat' => (float) $winchOrder->from_lat, 'lng' => (float) $winchOrder->from_lon]) }}"

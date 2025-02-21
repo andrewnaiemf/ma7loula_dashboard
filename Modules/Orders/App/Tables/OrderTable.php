@@ -32,6 +32,10 @@ class OrderTable extends AbstractTable
         if (request()->has('to') && !empty(request()->get('to'))) {
             $this->query->whereDate('created_at', '<=', request()->get('to'));
         }
+
+        if (request()->has('type') && !empty(request()->get('type')) && request()->get('type') != 'all') {
+            $this->query->where('type', request()->get('type'));
+        }
     }
 
     /**

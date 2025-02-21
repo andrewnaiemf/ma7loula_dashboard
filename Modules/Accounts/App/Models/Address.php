@@ -3,6 +3,7 @@
 namespace Modules\Accounts\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Locations\App\Models\City;
 use Modules\Locations\App\Models\State;
 
@@ -19,6 +20,7 @@ use Modules\Locations\App\Models\State;
  */
 class Address extends Model
 {
+    use SoftDeletes;
     /**
      * @var array
      */

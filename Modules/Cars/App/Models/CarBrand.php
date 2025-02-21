@@ -3,6 +3,7 @@
 namespace Modules\Cars\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property string $id
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class CarBrand extends Model
 {
+    use SoftDeletes;
     /**
      * @var array
      */

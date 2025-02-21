@@ -74,7 +74,7 @@ class ProductController extends Controller
             return $response;
         }
 
-        $this->handleUploadFile($request, $response->record, 'default_media_id');
+//        $this->handleUploadFile($request, $response->record, 'default_media_id');
 
         return $response->redirect;
     }
@@ -125,7 +125,7 @@ class ProductController extends Controller
             return $response;
         }
 
-        $this->handleUploadFile($request, $response->record, 'default_media_id');
+//        $this->handleUploadFile($request, $response->record, 'default_media_id');
 
         return $response->redirect;
     }

@@ -20,7 +20,7 @@
 
             <x-tomato-admin-dropdown-item type="link" icon="bx bxs-user" :href="route('admin.profile.edit')" :label="auth()->user()->name"/>
             @if(\Laravel\Jetstream\Jetstream::hasApiFeatures())
-                <x-tomato-admin-dropdown-item type="link" icon="bx bxs-lock" :href="route('admin.api-tokens.index')" :label="__('API Tokens')" />
+{{--                <x-tomato-admin-dropdown-item type="link" icon="bx bxs-lock" :href="route('admin.api-tokens.index')" :label="__('API Tokens')" />--}}
             @endif
             <div class="border-t border-zinc-200 dark:border-zinc-600" />
             <x-tomato-admin-dropdown-item danger type="link" method="POST" icon="bx bx-log-out" :href="route('logout')"  :label="trans('tomato-admin::global.logout')"/>

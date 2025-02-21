@@ -9,7 +9,8 @@
                 'vendor_id' => request()->get('vendor_id'),
                 'from' => request()->get('from'),
                 'to' => request()->get('to'),
-                'status' => request()->get('status'),
+                'status' => request()->get('status') ?? 'all',
+                'type' => request()->get('type') ?? 'all',
             ]" method="GET" action="{{url()->current()}}" class="">
 
             <div class="flex gap-2 px-4 py-2 bg-white mb-5 dark:bg-zinc-800">
@@ -17,6 +18,15 @@
                                 :placeholder="__('Set From Date')" type="date"/>
                 <x-splade-input date name="to" :label="__('To Date')" :placeholder="__('Set To Date')"
                                 type="date"/>
+                <x-splade-select name="type" :label="__('Type')">
+                    <option value="all">{{ __('All') }}</option>
+                    <option value="winch">{{ __('Winch') }}</option>
+                    <option value="emergency">{{ __('Emergency') }}</option>
+                    <option value="battery">{{ __('Batteries') }}</option>
+                    <option value="car-parts">{{ __('Car Parts') }}</option>
+                    <option value="tire">{{ __('Tires') }}</option>
+
+                </x-splade-select>
                 <x-splade-select name="status" :label="__('Status')">
                     <option value="all">{{ __('All') }}</option>
                     <option value="new">{{ __('New') }}</option>

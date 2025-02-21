@@ -3,6 +3,7 @@
 namespace Modules\Accounts\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Cars\App\Models\Car;
 
 /**
@@ -13,6 +14,7 @@ use Modules\Cars\App\Models\Car;
  */
 class Client extends Model
 {
+    use SoftDeletes;
     /**
      * @var array
      */

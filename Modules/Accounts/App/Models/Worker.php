@@ -10,8 +10,7 @@ use Modules\Accounts\Database\factories\WorkerFactory;
 
 class Worker extends Model
 {
-//    use HasFactory, SoftDeletes;
-
+    use SoftDeletes;
     /**
      * The attributes that are mass assignable.
      */
