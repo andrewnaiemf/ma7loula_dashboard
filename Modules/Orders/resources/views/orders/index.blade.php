@@ -70,7 +70,7 @@
                 </x-splade-cell>
 
                 <x-splade-cell status>
-                    @if($item->status == 'new')
+                    @if($item->status == 'new')s
                     <span class="bg-yellow-200 text-neutral-800 px-2 rounded-lg">{{  __('New') }}</span>
                     @endif
                     @if($item->status == 'completed')
@@ -85,9 +85,9 @@
                         <x-tomato-admin-button success type="icon" title="{{trans('tomato-admin::global.crud.view')}}" :href="route('admin.orders.show', $item->id)">
                             <x-heroicon-s-eye class="h-6 w-6"/>
                         </x-tomato-admin-button>
-{{--                        <x-tomato-admin-button warning type="icon" title="{{trans('tomato-admin::global.crud.edit')}}" modal :href="route('admin.orders.edit', $item->id)">--}}
-{{--                            <x-heroicon-s-pencil class="h-6 w-6"/>--}}
-{{--                        </x-tomato-admin-button>--}}
+                        <x-tomato-admin-button warning type="icon" title="{{trans('tomato-admin::global.crud.edit')}}" :href="route('admin.orders.edit', $item->id)">
+                            <x-heroicon-s-pencil class="h-6 w-6"/>
+                        </x-tomato-admin-button>
                         <x-tomato-admin-button danger type="icon" title="{{trans('tomato-admin::global.crud.delete')}}" :href="route('admin.orders.destroy', $item->id)"
                            confirm="{{trans('tomato-admin::global.crud.delete-confirm')}}"
                            confirm-text="{{trans('tomato-admin::global.crud.delete-confirm-text')}}"

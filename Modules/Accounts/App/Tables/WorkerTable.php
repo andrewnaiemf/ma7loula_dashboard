@@ -53,7 +53,7 @@ class WorkerTable extends AbstractTable
         $table
             ->withGlobalSearch(
                 label: trans('tomato-admin::global.search'),
-                columns: ['id','user_id',]
+                columns: ['id','user_id','user.name']
             )
             ->bulkAction(
                 label: trans('tomato-admin::global.crud.delete'),
@@ -80,7 +80,7 @@ class WorkerTable extends AbstractTable
             ->column(
                 key: 'balance',
                 label: __('Balance'),
-                sortable: true
+                 
             )
             ->column(
                 key: 'car_plate_number',

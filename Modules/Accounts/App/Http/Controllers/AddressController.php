@@ -38,10 +38,28 @@ class AddressController extends Controller
      */
     public function api(Request $request): JsonResponse
     {
-        return Tomato::json(
-            request: $request,
-            model: \Modules\Accounts\App\Models\Address::class,
-        );
+        $query = \Modules\Accounts\App\Models\Address::query();
+        
+        // Limit results to improve performance
+        $query->limit(20);
+        
+        if($request->has('search') && !empty($request->get('search'))){
+            $query->where('name', 'like', '%'.$request->get('search').'%')
+                  ->orWhere('street', 'like', '%'.$request->get('search').'%')
+                  ->orWhere('city', 'like', '%'.$request->get('search').'%');
+        }
+        
+        $data = $query->get()->map(function($address) {
+            // Add a more informative label if name doesn't exist or is empty
+            if (empty($address->name)) {
+                $address->name = $address->street . ', ' . $address->city;
+            }
+            return $address;
+        });
+        
+        return response()->json([
+            'data' => $data
+        ]);
     }
 
     /**

@@ -110,8 +110,8 @@ class ProductTable extends AbstractTable
             )
             ->column(
                 key: 'media',
-                label: __('Default Image'),
-                sortable: true
+                label: __('Default Image')
+                // sortable removed to prevent SQL errors
             )
             ->column(key: 'actions', label: trans('tomato-admin::global.crud.actions'))
             ->export()

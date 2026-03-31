@@ -19,6 +19,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+              \TomatoPHP\TomatoAdmin\Facade\TomatoMenu::register([
+            \TomatoPHP\TomatoAdmin\Services\Contracts\Menu::make()
+                ->group('Settings')
+                ->label(__('Setting'))
+                ->icon('bx bxs-category')
+                ->route('admin.setting'),
+        ]);
     }
 }

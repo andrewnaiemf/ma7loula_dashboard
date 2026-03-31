@@ -46,6 +46,15 @@ return [
             'throw' => false,
             'report' => false,
         ],
+        
+        'api_storage' => [
+            'driver' => 'local',
+            'root' => realpath(base_path('../api.ma7loula.com/storage/app/public')),
+            'url' => env('API_URL', 'http://api.ma7loula.com') . '/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
 
         's3' => [
             'driver' => 's3',

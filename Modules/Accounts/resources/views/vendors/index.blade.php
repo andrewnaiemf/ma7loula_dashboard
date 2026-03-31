@@ -2,11 +2,11 @@
     <x-slot:header>
         {{ __('Vendor') }}
     </x-slot:header>
-{{--    <x-slot:buttons>--}}
-{{--        <x-tomato-admin-button :href="route('admin.vendors.create')" type="link">--}}
-{{--            {{trans('tomato-admin::global.crud.create-new')}} {{__('Vendor')}}--}}
-{{--        </x-tomato-admin-button>--}}
-{{--    </x-slot:buttons>--}}
+    <x-slot:buttons>
+        <x-tomato-admin-button :href="route('admin.vendors.create')" type="link">
+            {{trans('tomato-admin::global.crud.create-new')}} {{__('Vendor')}}
+        </x-tomato-admin-button>
+    </x-slot:buttons>
 
     <div class="pb-12">
         <div class="mx-auto">

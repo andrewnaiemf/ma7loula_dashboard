@@ -96,7 +96,7 @@ class OrderTable extends AbstractTable
             ->column(
                 key: 'car',
                 label: __('Car'),
-                sortable: true
+                 
             )
 //            ->column(
 //                key: 'address_id',

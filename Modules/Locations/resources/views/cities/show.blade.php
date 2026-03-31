@@ -3,7 +3,7 @@
 
           <x-tomato-admin-row :label="__('Name')" :value="$model->name" type="string" />
 
-          <x-tomato-admin-row :label="__('State')" :value="$model->state->name" type="text" />
+          <x-tomato-admin-row :label="__('State')" :value="$model->state ? $model->state->name : __('No State')" type="text" />
 
     </div>
     <div class="flex justify-start gap-2 pt-3">

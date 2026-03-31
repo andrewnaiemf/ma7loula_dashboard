@@ -75,7 +75,7 @@ class ProductBrandTable extends AbstractTable
             ->column(
                 key: 'productCategory.name',
                 label: __('Product category id'),
-                sortable: true
+                
             )
             ->column(key: 'actions',label: trans('tomato-admin::global.crud.actions'))
             ->export()

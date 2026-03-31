@@ -5,7 +5,7 @@ namespace Modules\Cars\App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use Kirschbaum\PowerJoins\PowerJoins;
 /**
  * @property string $id
  * @property string $year
@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Car extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, PowerJoins;
     /**
      * @var array
      */

@@ -37,7 +37,17 @@ class VendorUpdateRequest extends FormRequest
             'company_licence_expire_date' => 'sometimes|max:255|string',
             'address' => 'sometimes|max:255|string',
             'id_image' => 'sometimes|max:255|string',
-            'company_licence_image' => 'sometimes|max:255|string'
+            'company_licence_image' => 'sometimes|max:255|string',
+            
+            // New fields for licenses and company codes
+            'driver_license_image' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+            'driver_license_no' => 'nullable|numeric',
+            'driver_license_expire_date' => 'nullable|date',
+            'car_license_image' => 'nullable|file|mimes:jpeg,png,jpg,gif|max:2048',
+            'car_license_no' => 'nullable|numeric',
+            'car_license_expire_date' => 'nullable|date',
+            'company_code_winsh' => 'nullable|numeric',
+            'company_code_emergency' => 'nullable|numeric'
         ];
     }
 }

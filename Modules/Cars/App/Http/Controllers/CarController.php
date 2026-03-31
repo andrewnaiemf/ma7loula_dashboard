@@ -38,10 +38,32 @@ class CarController extends Controller
      */
     public function api(Request $request): JsonResponse
     {
-        return Tomato::json(
-            request: $request,
-            model: \Modules\Cars\App\Models\Car::class,
-        );
+        $query = \Modules\Cars\App\Models\Car::query()
+            ->with(['brand', 'carModel'])
+            ->select(['id', 'year', 'engine', 'car_brand_id', 'car_model_id'])
+            ->limit(20); // Add limit to improve performance
+        
+        if($request->has('search') && !empty($request->get('search'))){
+            $search = $request->get('search');
+            $query->where(function($q) use ($search){
+                $q->whereHas('brand', function($subq) use ($search){
+                    $subq->where('name', 'like', '%'.$search.'%');
+                })->orWhereHas('carModel', function($subq) use ($search){
+                    $subq->where('name', 'like', '%'.$search.'%');
+                })->orWhere('year', 'like', '%'.$search.'%');
+            });
+        }
+        
+        $data = $query->get()->map(function($car) {
+            $car->name = ($car->brand ? $car->brand->name . ' - ' : '') . 
+                        ($car->carModel ? $car->carModel->name . ' - ' : '') . 
+                        $car->year;
+            return $car;
+        });
+        
+        return response()->json([
+            'data' => $data
+        ]);
     }
 
     /**

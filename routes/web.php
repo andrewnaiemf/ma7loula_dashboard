@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['splade'])->group(function () {
     Route::get('/', fn () => view('welcome'))->name('home');
+    Route::get('admin/setting', [App\Http\Controllers\SettingController::class, 'index'])->name('admin.setting');
+    Route::post('admin/setting', [App\Http\Controllers\SettingController::class, 'store'])->name('admin.setting.store');
 
     // Registers routes to support the interactive components...
     Route::spladeWithVueBridge();

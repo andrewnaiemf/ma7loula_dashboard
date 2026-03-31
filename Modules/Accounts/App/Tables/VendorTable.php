@@ -53,7 +53,7 @@ class VendorTable extends AbstractTable
         $table
             ->withGlobalSearch(
                 label: trans('tomato-admin::global.search'),
-                columns: ['id','name',]
+                columns: ['id', 'name', 'user.phone']
             )
             ->bulkAction(
                 label: trans('tomato-admin::global.crud.delete'),
@@ -75,7 +75,7 @@ class VendorTable extends AbstractTable
             ->column(
                 key: 'user.phone',
                 label: __('Phone'),
-                sortable: true
+                 
             )
             ->column(
                 key: 'user.email',
@@ -119,12 +119,52 @@ class VendorTable extends AbstractTable
 //            )
             ->column(
                 key: 'id_image',
-                label: __('Id image'),
-                sortable: true
+                label: __('Id image')
+                // removed sortable to prevent SQL errors with images
             )
             ->column(
                 key: 'company_licence_image',
-                label: __('Company licence image'),
+                label: __('Company licence image')
+                // removed sortable to prevent SQL errors with images
+            )
+            ->column(
+                key: 'driver_license_image',
+                label: __('Driver license image')
+                // removed sortable to prevent SQL errors with images
+            )
+            ->column(
+                key: 'driver_license_no',
+                label: __('Driver license no'),
+                sortable: true
+            )
+            ->column(
+                key: 'driver_license_expire_date',
+                label: __('Driver license expire date'),
+                sortable: true
+            )
+            ->column(
+                key: 'car_license_image',
+                label: __('Car license image')
+                // removed sortable to prevent SQL errors with images
+            )
+            ->column(
+                key: 'car_license_no',
+                label: __('Car license no'),
+                sortable: true
+            )
+            ->column(
+                key: 'car_license_expire_date',
+                label: __('Car license expire date'),
+                sortable: true
+            )
+            ->column(
+                key: 'company_code_winsh',
+                label: __('Winsh company code'),
+                sortable: true
+            )
+            ->column(
+                key: 'company_code_emergency',
+                label: __('Emergency company code'),
                 sortable: true
             )
             ->column(key: 'actions',label: trans('tomato-admin::global.crud.actions'))

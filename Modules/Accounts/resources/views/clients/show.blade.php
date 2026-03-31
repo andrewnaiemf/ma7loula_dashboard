@@ -2,6 +2,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
         <x-tomato-admin-row :label="__('User')" :value="$model->User->name" type="text"/>
+        
+        <x-tomato-admin-row :label="__('Phone')" :value="$model->User->phone" type="tel"/>
 
 
         <x-tomato-admin-row :label="__('Default address')"

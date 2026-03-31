@@ -5,7 +5,7 @@
 
           <x-tomato-admin-row :label="__('Media')" :value="display_image($model->media)" type="image" />
 
-          <x-tomato-admin-row :label="__('Parent')" :value="$model->Parent->id" type="text" />
+          <x-tomato-admin-row :label="__('Parent')" :value="$model->Parent ? $model->Parent->name : __('No Parent')" type="text" />
 
     </div>
 {{--    <div class="flex justify-start gap-2 pt-3">--}}

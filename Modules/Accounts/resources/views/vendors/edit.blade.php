@@ -12,22 +12,18 @@
         <x-splade-input :label="__('Vendor Type')" name="type" type="text" :placeholder="__('Vendor Type')" disabled />
 
 
-        <GoogleMapMarker
-            v-model="form"
-            :lat="form.lat"
-            :lng="form.lon"
-        />
-
-
         <x-splade-input :label="__('Lat')" name="lat" type="hidden" :placeholder="__('Lat')"/>
         <x-splade-input :label="__('Lon')" name="lon" type="hidden" :placeholder="__('Lon')"/>
 
         <x-splade-input :label="__('Tax no')" name="tax_no" type="text" :placeholder="__('Tax no')"/>
-        <x-splade-input :label="__('Company licence no')" name="company_licence_no" type="text"
-                        :placeholder="__('Company licence no')"/>
-        <x-splade-input :label="__('Company licence expire date')" name="company_licence_expire_date" date
-                        :placeholder="__('Company licence expire date')"/>
         <x-splade-input :label="__('Address')" name="address" type="text" :placeholder="__('Address')"/>
+        
+
+        
+
+        
+
+        
 {{--        <x-splade-input :label="__('Id image')" name="id_image" type="text" :placeholder="__('Id image')"/>--}}
 {{--        <x-splade-input :label="__('Company licence image')" name="company_licence_image" type="text"--}}
 {{--                        :placeholder="__('Company licence image')"/>--}}

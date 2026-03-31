@@ -4,6 +4,7 @@ namespace Modules\Products\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Kirschbaum\PowerJoins\PowerJoins;
 use Modules\Accounts\App\Models\Vendor;
 use Modules\Base\App\Models\Media;
 
@@ -22,11 +23,14 @@ use Modules\Base\App\Models\Media;
  */
 class Product extends Model
 {
+    use PowerJoins;
+    
     /**
      * @var array
      */
     protected $fillable = [
         'id',
+        'sku',
         'name',
         'description',
         'category_id',
@@ -55,8 +59,21 @@ class Product extends Model
         return $this->belongsTo(Vendor::class);
     }
 
-    public function media(): BelongsTo
+    public function media()
     {
-        return $this->belongsTo(Media::class, 'default_media_id');
+        return $this->belongsTo(\Modules\Base\App\Models\Media::class, 'default_media_id');
+    }
+    
+    /**
+     * Get the image URL for the product
+     *
+     * @return string|null
+     */
+    public function getImageUrlAttribute()
+    {
+        if ($this->media) {
+            return display_image($this->media);
+        }
+        return null;
     }
 }

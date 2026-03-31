@@ -8,6 +8,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use TomatoPHP\TomatoAdmin\Facade\Tomato;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class ClientController extends Controller
 {
@@ -125,11 +128,26 @@ class ClientController extends Controller
      */
     public function destroy(\Modules\Accounts\App\Models\Client $model): RedirectResponse|JsonResponse
     {
+        // Store the user_id before deleting the client
+        $userId = $model->user_id;
+        
         $response = Tomato::destroy(
             model: $model,
             message: __('Client deleted successfully'),
             redirect: 'admin.clients.index',
         );
+        
+        // If we have a user_id, delete the associated user
+        if ($userId) {
+            try {
+                // Delete the user directly from the database to bypass the role assignment checks
+                // This avoids errors with missing model_has_roles table
+                \Illuminate\Support\Facades\DB::table('users')->where('id', $userId)->delete();
+            } catch (\Exception $e) {
+                // Log the error but continue with the response
+                \Illuminate\Support\Facades\Log::error("Error deleting user: " . $e->getMessage());
+            }
+        }
 
         if($response instanceof JsonResponse){
             return $response;

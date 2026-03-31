@@ -14,10 +14,85 @@
 
         <x-tomato-admin-row :label="__('Address')" :value="$model->address" type="string"/>
 
-        <x-tomato-admin-row :label="__('Id Image')" :value="api_image('storage/bt-vendor/'.$model->id_image)" type="image"/>
+        @if(isset($model->id_image) && $model->id_image)
+            @php
+                // Debug information
+                $imagePath = asset('images/vendors/'.$model->id_image);
+                \Illuminate\Support\Facades\Log::info('ID Image path in view (new location): ' . $imagePath);
+            @endphp
+            <div class="space-y-2">
+                <x-tomato-admin-row :label="__('Id Image')" :value="$imagePath" type="image"/>
+                <a href="{{ $imagePath }}" target="_blank" class="text-blue-500 hover:underline text-sm">View full size image</a>
+            </div>
+        @else
+            <x-tomato-admin-row :label="__('Id Image')" value="No image available" type="text"/>
+        @endif
 
-        <x-tomato-admin-row :label="__('Company licence image')" :value="api_image('storage/bt-vendor/'.$model->company_licence_image)" type="image"/>
+        @if(isset($model->company_licence_image) && $model->company_licence_image)
+            @php
+                // Debug information
+                $imagePath = asset('images/vendors/'.$model->company_licence_image);
+                \Illuminate\Support\Facades\Log::info('Company licence image path in view (new location): ' . $imagePath);
+            @endphp
+            <div class="space-y-2">
+                <x-tomato-admin-row :label="__('Company licence image')" :value="$imagePath" type="image"/>
+                <a href="{{ $imagePath }}" target="_blank" class="text-blue-500 hover:underline text-sm">View full size image</a>
+            </div>
+        @else
+            <x-tomato-admin-row :label="__('Company licence image')" value="No image available" type="text"/>
+        @endif
 
+    </div>
+    
+    <!-- Driver License Information Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 mt-4 bg-gray-50 rounded-lg dark:bg-gray-800">
+        <div class="col-span-2">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">{{ __('Driver License Information') }}</h3>
+        </div>
+        
+        @if(isset($model->driver_license_image) && $model->driver_license_image && !str_contains($model->driver_license_image, 'Temp'))
+            <div class="space-y-2">
+                <x-tomato-admin-row :label="__('Driver License Image')" :value="asset('images/vendors/' . $model->driver_license_image)" type="image"/>
+                <a href="{{ asset('images/vendors/' . $model->driver_license_image) }}" target="_blank" class="text-blue-500 hover:underline text-sm">View full size image</a>
+            </div>
+        @else
+            <x-tomato-admin-row :label="__('Driver License Image')" value="No valid image available" type="text"/>
+        @endif
+        
+        <x-tomato-admin-row :label="__('Driver License Number')" :value="$model->driver_license_no" type="string"/>
+        
+        <x-tomato-admin-row :label="__('Driver License Expire Date')" :value="$model->driver_license_expire_date" type="date"/>
+    </div>
+    
+    <!-- Car License Information Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 mt-4 bg-gray-50 rounded-lg dark:bg-gray-800">
+        <div class="col-span-2">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">{{ __('Car License Information') }}</h3>
+        </div>
+        
+        @if(isset($model->car_license_image) && $model->car_license_image && !str_contains($model->car_license_image, 'Temp'))
+            <div class="space-y-2">
+                <x-tomato-admin-row :label="__('Car License Image')" :value="asset('images/vendors/' . $model->car_license_image)" type="image"/>
+                <a href="{{ asset('images/vendors/' . $model->car_license_image) }}" target="_blank" class="text-blue-500 hover:underline text-sm">View full size image</a>
+            </div>
+        @else
+            <x-tomato-admin-row :label="__('Car License Image')" value="No valid image available" type="text"/>
+        @endif
+        
+        <x-tomato-admin-row :label="__('Car License Number')" :value="$model->car_license_no" type="string"/>
+        
+        <x-tomato-admin-row :label="__('Car License Expire Date')" :value="$model->car_license_expire_date" type="date"/>
+    </div>
+    
+    <!-- Company Codes Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 mt-4 bg-gray-50 rounded-lg dark:bg-gray-800">
+        <div class="col-span-2">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">{{ __('Company Codes') }}</h3>
+        </div>
+        
+        <x-tomato-admin-row :label="__('Winsh Company Code')" :value="$model->company_code_winsh" type="string"/>
+        
+        <x-tomato-admin-row :label="__('Emergency Company Code')" :value="$model->company_code_emergency" type="string"/>
     </div>
 
     <div class="w-full mt-4">

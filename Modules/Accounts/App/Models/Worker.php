@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Accounts\Database\factories\WorkerFactory;
-
+use Kirschbaum\PowerJoins\PowerJoins;
 class Worker extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, PowerJoins;
     /**
      * The attributes that are mass assignable.
      */

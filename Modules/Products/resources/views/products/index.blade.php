@@ -3,9 +3,14 @@
         {{ __('Product') }}
     </x-slot:header>
     <x-slot:buttons>
-        <x-tomato-admin-button  :href="route('admin.products.create')" type="link">
-            {{trans('tomato-admin::global.crud.create-new')}} {{__('Product')}}
-        </x-tomato-admin-button>
+        <div class="flex gap-2">
+            <x-tomato-admin-button :href="route('admin.products.import.form')" type="link">
+                {{ __('Import from CSV') }}
+            </x-tomato-admin-button>
+            <x-tomato-admin-button  :href="route('admin.products.create')" type="link">
+                {{trans('tomato-admin::global.crud.create-new')}} {{__('Product')}}
+            </x-tomato-admin-button>
+        </div>
     </x-slot:buttons>
 
     <div class="pb-12">
@@ -23,10 +28,18 @@
                 </x-splade-cell>
 
                 <x-splade-cell media>
-                    <ImageLightBox
-                        imagePath="{{display_image($item->media)}}"
-                        width="40px"
-                    />
+                    @if($item->image_url)
+                        <ImageLightBox
+                            imagePath="{{ $item->image_url }}"
+                            width="40px"
+                        />
+                    @else
+                        <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+                            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                    @endif
                 </x-splade-cell>
 
                 <x-splade-cell actions>

@@ -4,6 +4,7 @@ namespace Modules\Accounts\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Kirschbaum\PowerJoins\PowerJoins;
 use Modules\Cars\App\Models\Car;
 
 /**
@@ -14,7 +15,7 @@ use Modules\Cars\App\Models\Car;
  */
 class Client extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, PowerJoins;
     /**
      * @var array
      */

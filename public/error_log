@@ -1,0 +1,30 @@
+[21-May-2025 18:54:37 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 19:56:42 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 20:13:20 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 20:13:42 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 20:13:42 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 20:13:46 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 20:13:52 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 20:14:52 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[21-May-2025 21:04:59 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[22-May-2025 00:51:49 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[22-May-2025 00:52:00 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[22-May-2025 00:52:16 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[22-May-2025 11:39:32 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[22-May-2025 11:39:33 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[22-May-2025 11:49:45 UTC] PHP Parse error:  syntax error, unexpected '|', expecting variable (T_VARIABLE) in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/laravel/prompts/src/helpers.php on line 12
+[25-May-2025 16:20:06 Africa/Cairo] PHP Fatal error:  Trait "Spatie\Permission\Traits\HasRoles" not found in /home/ma7loula/public_html/dashboard.ma7loula.com/app/Models/User.php on line 15
+[25-May-2025 13:37:38 UTC] PHP Warning:  require(/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php): Failed to open stream: No such file or directory in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:38 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php:25
+Stack trace:
+#0 /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/autoload.php(22): ComposerAutoloaderInit0f717a873ac14113deb74493c6d0b417::getLoader()
+#1 /home/ma7loula/public_html/dashboard.ma7loula.com/public/index.php(13): require('/home/ma7loula/...')
+#2 {main}
+  thrown in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:46 UTC] PHP Warning:  require(/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php): Failed to open stream: No such file or directory in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:46 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php:25
+Stack trace:
+#0 /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/autoload.php(22): ComposerAutoloaderInit0f717a873ac14113deb74493c6d0b417::getLoader()
+#1 /home/ma7loula/public_html/dashboard.ma7loula.com/public/index.php(13): require('/home/ma7loula/...')
+#2 {main}
+  thrown in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25

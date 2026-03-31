@@ -17,6 +17,7 @@ use Modules\Accounts\App\Models\Worker;
 use Modules\Cars\App\Models\Car;
 use Modules\Products\App\Models\Product;
 use Modules\Products\App\Models\Service;
+use Kirschbaum\PowerJoins\PowerJoins;
 
 /**
  * @property string $id
@@ -38,7 +39,7 @@ use Modules\Products\App\Models\Service;
  */
 class Order extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, PowerJoins;
     /**
      * @var array
      */

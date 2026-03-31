@@ -2,6 +2,7 @@
     <x-splade-form class="flex flex-col space-y-4" action="{{route('admin.products.update', $model->id)}}" method="post" :default="$model">
 
           <x-splade-input :label="__('Name')" name="name" type="text"  :placeholder="__('Name')" />
+          <x-splade-input :label="__('sku')" name="sku" type="text"  :placeholder="__('sku')" />
 
           <x-splade-select :label="__('Category id')" :placeholder="__('Category id')" name="category_id" :remote-url="route('admin.product-categories.api')" remote-root="data" option-label="name" option-value="id" choices/>
           <x-splade-select :label="__('Brand id')" :placeholder="__('Brand id')" name="brand_id" :remote-url="route('admin.product-brands.api')" remote-root="data" option-label="name" option-value="id" choices/>
@@ -16,6 +17,18 @@
           </x-splade-select>
 
          <x-splade-file :label="__('Default Image')" name="media" filepond preview/>
+         
+         
+                 <div class="flex flex-col gap-4">
+
+            @if($model->media && $model->media->path)
+                <img src="{{ display_image($model->media) }}" alt="{{ $model->name }}" class="max-w-md rounded-lg shadow-sm" onerror="this.onerror=null; this.src='{{ asset('images/placeholder.jpg') }}'" />
+            @else
+                <p class="text-gray-500">{{ __('No image available') }}</p>
+            @endif
+        </div>
+         
+         
 
           <x-tomato-admin-rich
                 id="description"

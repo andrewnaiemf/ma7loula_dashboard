@@ -43,8 +43,10 @@ Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(functio
 Route::middleware(['auth', 'splade', 'verified'])->name('admin.')->group(function () {
     Route::get('admin/products', [\Modules\Products\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
     Route::get('admin/products/api', [\Modules\Products\App\Http\Controllers\ProductController::class, 'api'])->name('products.api');
+    Route::get('admin/products/import', [\Modules\Products\App\Http\Controllers\ProductController::class, 'importForm'])->name('products.import.form');
     Route::get('admin/products/create', [\Modules\Products\App\Http\Controllers\ProductController::class, 'create'])->name('products.create');
     Route::post('admin/products', [\Modules\Products\App\Http\Controllers\ProductController::class, 'store'])->name('products.store');
+    Route::post('admin/products/import', [\Modules\Products\App\Http\Controllers\ProductController::class, 'import'])->name('products.import');
     Route::get('admin/products/{model}', [\Modules\Products\App\Http\Controllers\ProductController::class, 'show'])->name('products.show');
     Route::get('admin/products/{model}/edit', [\Modules\Products\App\Http\Controllers\ProductController::class, 'edit'])->name('products.edit');
     Route::post('admin/products/{model}', [\Modules\Products\App\Http\Controllers\ProductController::class, 'update'])->name('products.update');

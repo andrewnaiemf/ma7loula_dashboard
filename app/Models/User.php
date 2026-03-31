@@ -18,6 +18,7 @@ use Spatie\Permission\Traits\HasRoles;
     use HasTeams;
     use HasProfilePhoto;
     use TwoFactorAuthenticatable;
+    use HasRoles;
 
     /**
      * The attributes that are mass assignable.

@@ -75,12 +75,12 @@ class ProductCategoryTable extends AbstractTable
             ->column(
                 key: 'media',
                 label: __('Image'),
-                sortable: true
+                
             )
             ->column(
                 key: 'parent.name',
                 label: __('Parent Category'),
-                sortable: true
+                
             )
             ->column(key: 'actions', label: trans('tomato-admin::global.crud.actions'))
             ->export()

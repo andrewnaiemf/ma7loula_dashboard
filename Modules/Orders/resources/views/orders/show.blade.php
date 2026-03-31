@@ -11,6 +11,9 @@
         {{--          <x-tomato-admin-row :label="__('Address')" :value="$model->address->id" type="text" />--}}
 
         <x-tomato-admin-row :label="__('Status')" :value="$model->status" type="string"/>
+        @if ($model->reason != NULL)
+                <x-tomato-admin-row :label="__('reason')" :value="$model->reason" type="text"/>
+        @endif
 
         <x-tomato-admin-row :label="__('Created At')" :value="$model->created_at" type="date"/>
 

@@ -39,7 +39,15 @@
 
         <x-tomato-admin-row :label="__('Description')" :value="$model->description" type="text"/>
 
-        <x-tomato-admin-row :label="__('Default Image')" :value="display_image($model->media)" type="image" />
+        <div class="flex flex-col gap-4">
+            <h3 class="text-lg font-medium">{{ __('Default Image') }}</h3>
+            
+            @if($model->image_url)
+                <img src="{{ $model->image_url }}" alt="{{ $model->name }}" class="max-w-md rounded-lg shadow-sm" onerror="this.onerror=null; this.src='{{ asset('images/placeholder.jpg') }}'" />
+            @else
+                <p class="text-gray-500">{{ __('No image available') }}</p>
+            @endif
+        </div>
 
     </div>
 {{--    <div class="flex justify-start gap-2 pt-3">--}}

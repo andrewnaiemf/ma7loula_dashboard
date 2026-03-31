@@ -1,0 +1,24 @@
+[21-Feb-2025 09:37:35 UTC] PHP Warning:  Version warning: Imagick was compiled against ImageMagick version 1692 but version 1693 is loaded. Imagick will run but may behave surprisingly in Unknown on line 0
+[21-Feb-2025 09:38:50 UTC] PHP Warning:  Version warning: Imagick was compiled against ImageMagick version 1692 but version 1693 is loaded. Imagick will run but may behave surprisingly in Unknown on line 0
+[25-May-2025 13:23:02 UTC] PHP Warning:  Version warning: Imagick was compiled against ImageMagick version 1692 but version 1693 is loaded. Imagick will run but may behave surprisingly in Unknown on line 0
+[25-May-2025 13:37:31 UTC] PHP Warning:  require(/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php): Failed to open stream: No such file or directory in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php:25
+Stack trace:
+#0 /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/autoload.php(22): ComposerAutoloaderInit0f717a873ac14113deb74493c6d0b417::getLoader()
+#1 /home/ma7loula/public_html/dashboard.ma7loula.com/artisan(9): require('/home/ma7loula/...')
+#2 {main}
+  thrown in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:31 UTC] PHP Warning:  require(/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php): Failed to open stream: No such file or directory in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php:25
+Stack trace:
+#0 /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/autoload.php(22): ComposerAutoloaderInit0f717a873ac14113deb74493c6d0b417::getLoader()
+#1 /home/ma7loula/public_html/dashboard.ma7loula.com/artisan(9): require('/home/ma7loula/...')
+#2 {main}
+  thrown in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:33 UTC] PHP Warning:  require(/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php): Failed to open stream: No such file or directory in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25
+[25-May-2025 13:37:33 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/platform_check.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php:25
+Stack trace:
+#0 /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/autoload.php(22): ComposerAutoloaderInit0f717a873ac14113deb74493c6d0b417::getLoader()
+#1 /home/ma7loula/public_html/dashboard.ma7loula.com/artisan(9): require('/home/ma7loula/...')
+#2 {main}
+  thrown in /home/ma7loula/public_html/dashboard.ma7loula.com/vendor/composer/autoload_real.php on line 25

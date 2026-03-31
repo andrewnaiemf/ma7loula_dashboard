@@ -1,10 +1,11 @@
 <x-tomato-admin-container label="{{trans('tomato-admin::global.crud.edit')}} {{__('Order')}} #{{$model->id}}">
     <x-splade-form class="flex flex-col space-y-4" action="{{route('admin.orders.update', $model->id)}}" method="post" :default="$model">
         
-          <x-splade-select :label="__('User id')" :placeholder="__('User id')" name="user_id" :remote-url="route('admin.users.api')" remote-root="data" option-label="name" option-value="id" choices/>
-          <x-splade-select :label="__('User car id')" :placeholder="__('User car id')" name="user_car_id" :remote-url="route('admin.user_car.api')" remote-root="data" option-label="name" option-value="id" choices/>
-          <x-splade-select :label="__('Car id')" :placeholder="__('Car id')" name="car_id" :remote-url="route('admin.cars.api')" remote-root="data" option-label="name" option-value="id" choices/>
-          <x-splade-select :label="__('Address id')" :placeholder="__('Address id')" name="address_id" :remote-url="route('admin.addresses.api')" remote-root="data" option-label="name" option-value="id" choices/>
+          <x-splade-select :label="__('User id')" :placeholder="__('User id')" name="user_id" :remote-url="route('admin.users.api')" remote-root="data" option-label="name" option-value="id" choices min-search-length="1"/>
+          <!-- Using cars.api route instead of non-existent user_car.api -->
+          <x-splade-input :label="__('User car id')" name="user_car_id" type="text"  :placeholder="__('User car id')" />
+          <x-splade-select :label="__('Car id')" :placeholder="__('Car id')" name="car_id" :remote-url="route('admin.cars.api')" remote-root="data" option-label="name" option-value="id" choices min-search-length="1"/>
+          <x-splade-select :label="__('Address id')" :placeholder="__('Address id')" name="address_id" :remote-url="route('admin.addresses.api')" remote-root="data" option-label="name" option-value="id" choices min-search-length="1"/>
           <x-splade-input :label="__('Status')" name="status" type="text"  :placeholder="__('Status')" />
           <x-splade-checkbox :label="__('Has service')" name="has_service" />
           <x-splade-input :label="__('Payment method')" name="payment_method" type="text"  :placeholder="__('Payment method')" />
